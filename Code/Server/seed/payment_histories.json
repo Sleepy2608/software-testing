@@ -1,0 +1,197 @@
+{
+  "table" : "payment_histories",
+  "version" : 13,
+  "rows" : [ {
+    "id" : 1,
+    "amount" : 11976000.00,
+    "paid_at" : "2026-08-23T14:15:54.679769",
+    "payment_method" : "BANK_TRANSFER",
+    "status" : "COMPLETED",
+    "subscription_id" : 5,
+    "transaction_id" : "d5a9c390-fe80-4944-a4b2-909639b681a4"
+  }, {
+    "id" : 2,
+    "amount" : 11976000.00,
+    "paid_at" : "2026-08-25T17:34:34.910949",
+    "payment_method" : "BANK_TRANSFER",
+    "status" : "COMPLETED",
+    "subscription_id" : 5,
+    "transaction_id" : "0629db02-fa59-4aff-8b56-2c62f3c136a0"
+  }, {
+    "id" : 3,
+    "amount" : 299000.00,
+    "paid_at" : "2026-08-30T05:49:48.134732",
+    "payment_method" : "BANK_TRANSFER",
+    "status" : "COMPLETED",
+    "subscription_id" : 11,
+    "transaction_id" : "SUB-PAY-d182c41a-2497-4593-976b-9e10ea3ae6d9"
+  }, {
+    "id" : 4,
+    "amount" : 199000.00,
+    "paid_at" : "2026-09-02T09:50:55.041294",
+    "payment_method" : "BANK_TRANSFER",
+    "status" : "COMPLETED",
+    "subscription_id" : 13,
+    "transaction_id" : "SUB-PAY-214a1f83-655d-43a0-bf71-6cc2ddec9ba3"
+  }, {
+    "id" : 5,
+    "amount" : 199000.00,
+    "paid_at" : "2026-09-02T09:54:21.86545",
+    "payment_method" : "BANK_TRANSFER",
+    "status" : "COMPLETED",
+    "subscription_id" : 13,
+    "transaction_id" : "ed630d25-b7d8-4a96-bd03-c8332557e748"
+  }, {
+    "id" : 6,
+    "amount" : 399000.00,
+    "paid_at" : "2026-09-02T09:55:12.890759",
+    "payment_method" : "BANK_TRANSFER",
+    "status" : "COMPLETED",
+    "subscription_id" : 14,
+    "transaction_id" : "SUB-PAY-14caa244-93e6-4011-84f9-460907b3fd8c"
+  }, {
+    "id" : 7,
+    "amount" : 199000.00,
+    "paid_at" : "2026-09-02T10:16:40.776632",
+    "payment_method" : "BANK_TRANSFER",
+    "status" : "COMPLETED",
+    "subscription_id" : 15,
+    "transaction_id" : "SUB-PAY-45b3475c-8d12-4ca3-9327-ead0879689f0"
+  }, {
+    "id" : 8,
+    "amount" : 199000.00,
+    "paid_at" : "2026-09-02T14:47:46.766453",
+    "payment_method" : "BANK_TRANSFER",
+    "status" : "COMPLETED",
+    "subscription_id" : 16,
+    "transaction_id" : "SUB-PAY-568d1883-8d8f-44f7-867c-a0a73fad36f0"
+  }, {
+    "id" : 9,
+    "amount" : 399000.00,
+    "paid_at" : "2026-10-31T18:35:36.610434",
+    "payment_method" : "BANK_TRANSFER",
+    "status" : "COMPLETED",
+    "subscription_id" : 5,
+    "transaction_id" : "eed546a5-6dbd-430f-b2e7-7de1b81f5e3f"
+  }, {
+    "id" : 10,
+    "amount" : 399000.00,
+    "paid_at" : "2026-10-31T18:39:51.586961",
+    "payment_method" : "BANK_TRANSFER",
+    "status" : "COMPLETED",
+    "subscription_id" : 5,
+    "transaction_id" : "847b6177-bf0c-449c-9527-51d43353a36b"
+  }, {
+    "id" : 11,
+    "amount" : 399000.00,
+    "paid_at" : "2026-10-31T18:39:59.582631",
+    "payment_method" : "BANK_TRANSFER",
+    "status" : "COMPLETED",
+    "subscription_id" : 5,
+    "transaction_id" : "7af54d2d-ea10-4f20-8418-5b781a5c2303"
+  }, {
+    "id" : 13,
+    "amount" : 399000.00,
+    "paid_at" : "2026-11-01T09:43:50.363722",
+    "payment_method" : "SEPAY_BANK_TRANSFER",
+    "status" : "COMPLETED",
+    "subscription_id" : 2,
+    "transaction_id" : "SEPAY-1793526230304"
+  }, {
+    "id" : 14,
+    "amount" : 399000.00,
+    "paid_at" : "2026-11-01T09:44:53.586829",
+    "payment_method" : "SEPAY_BANK_TRANSFER",
+    "status" : "COMPLETED",
+    "subscription_id" : 2,
+    "transaction_id" : "SEPAY-1793526293569"
+  }, {
+    "id" : 15,
+    "amount" : 399000.00,
+    "paid_at" : "2026-11-01T09:49:39.559694",
+    "payment_method" : "SEPAY_BANK_TRANSFER",
+    "status" : "COMPLETED",
+    "subscription_id" : 2,
+    "transaction_id" : "SEPAY-1793526579498"
+  }, {
+    "id" : 16,
+    "amount" : 399000.00,
+    "paid_at" : "2026-11-01T10:00:43.912382",
+    "payment_method" : "SEPAY_BANK_TRANSFER",
+    "status" : "COMPLETED",
+    "subscription_id" : 2,
+    "transaction_id" : "SEPAY-1793527237672"
+  }, {
+    "id" : 17,
+    "amount" : 10000.00,
+    "paid_at" : "2026-11-01T10:01:31.185084",
+    "payment_method" : "SEPAY_BANK_TRANSFER_UNMATCHED",
+    "status" : "PENDING_REVIEW",
+    "subscription_id" : 0,
+    "transaction_id" : "SEPAY-777123"
+  }, {
+    "id" : 18,
+    "amount" : 10000.00,
+    "paid_at" : "2026-11-01T10:01:49.848503",
+    "payment_method" : "SEPAY_BANK_TRANSFER_UNMATCHED",
+    "status" : "PENDING_REVIEW",
+    "subscription_id" : 0,
+    "transaction_id" : "SEPAY-777124"
+  }, {
+    "id" : 19,
+    "amount" : 10000.00,
+    "paid_at" : "2026-11-01T10:02:01.424806",
+    "payment_method" : "SEPAY_BANK_TRANSFER_UNMATCHED",
+    "status" : "PENDING_REVIEW",
+    "subscription_id" : 0,
+    "transaction_id" : "SEPAY-777125"
+  }, {
+    "id" : 20,
+    "amount" : 10000.00,
+    "paid_at" : "2026-11-01T10:52:52.375401",
+    "payment_method" : "SEPAY_BANK_TRANSFER_UNMATCHED",
+    "status" : "PENDING_REVIEW",
+    "subscription_id" : 0,
+    "transaction_id" : "SEPAY-888123"
+  }, {
+    "id" : 21,
+    "amount" : 10000.00,
+    "paid_at" : "2026-11-01T19:47:21.192919",
+    "payment_method" : "SEPAY_BANK_TRANSFER_UNMATCHED",
+    "status" : "PENDING_REVIEW",
+    "subscription_id" : 0,
+    "transaction_id" : "SEPAY-999123"
+  }, {
+    "id" : 22,
+    "amount" : 10000.00,
+    "paid_at" : "2026-11-02T19:40:05.084791",
+    "payment_method" : "SEPAY_BANK_TRANSFER_UNMATCHED",
+    "status" : "PENDING_REVIEW",
+    "subscription_id" : 0,
+    "transaction_id" : "SEPAY-998811"
+  }, {
+    "id" : 23,
+    "amount" : 10000.00,
+    "paid_at" : "2026-11-02T19:56:59.919124",
+    "payment_method" : "SEPAY_BANK_TRANSFER_UNMATCHED",
+    "status" : "PENDING_REVIEW",
+    "subscription_id" : 0,
+    "transaction_id" : "SEPAY-0"
+  }, {
+    "id" : 24,
+    "amount" : 10000.00,
+    "paid_at" : "2026-11-03T05:58:33.016919",
+    "payment_method" : "SEPAY_BANK_TRANSFER_UNMATCHED",
+    "status" : "PENDING_REVIEW",
+    "subscription_id" : 0,
+    "transaction_id" : "SEPAY-987654"
+  }, {
+    "id" : 25,
+    "amount" : 399000.00,
+    "paid_at" : "2026-11-03T05:59:22.335278",
+    "payment_method" : "SEPAY_BANK_TRANSFER",
+    "status" : "COMPLETED",
+    "subscription_id" : 2,
+    "transaction_id" : "SEPAY-987655"
+  } ]
+}

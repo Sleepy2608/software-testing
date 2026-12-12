@@ -1,0 +1,232 @@
+############################
+# Operating System
+############################
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+
+############################
+# IDE
+############################
+
+#graphify
+.graphify/
+
+# AI agents
+.claude/
+.agents/
+
+# VS Code
+.vscode/
+!.vscode/extensions.json
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.project
+.classpath
+.settings/
+.factorypath
+
+# NetBeans
+nbproject/
+
+
+############################
+# Environment Variables
+############################
+
+.env
+.env.*
+.env.jira
+!.env.example
+!.env.jira.example
+.archify/
+
+*.local
+
+
+############################
+# Logs
+############################
+
+logs/
+*.log
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+############################
+# Backend (Java / Spring Boot / Maven)
+############################
+
+Code/Server/target/
+target/
+
+*.class
+*.jar
+*.war
+*.ear
+
+Code/Server/HELP.md
+
+# Local configuration
+Code/Server/src/main/resources/application-local.yml
+Code/Server/src/main/resources/application-secrets.yml
+Code/Server/src/main/resources/application-*.local.yml
+
+# Maven Wrapper
+.mvn/timing.properties
+
+
+############################
+# Frontend (Next.js)
+############################
+
+Code/Client/src/frontend/node_modules/
+node_modules/
+
+Code/Client/src/frontend/dist/
+dist/
+
+Code/Client/src/frontend/build/
+
+Code/Client/src/frontend/coverage/
+
+# Next.js build cache & static export
+Code/Client/src/frontend/.next/
+Code/Client/src/frontend/out/
+
+Code/Client/src/frontend/.env
+Code/Client/src/frontend/.env.local
+Code/Client/src/frontend/.env.*.local
+
+
+############################
+# AI Service (Python)
+############################
+
+__pycache__/
+*.py[cod]
+
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+.venv/
+venv/
+
+Code/AI/.venv/
+Code/AI/venv/
+
+Code/AI/__pycache__/
+Code/AI/**/__pycache__/
+
+*.egg-info/
+
+
+############################
+# AI Runtime Files
+############################
+
+# Temporary audio for Speech-to-Text
+Code/AI/tmp/
+
+Code/AI/**/*.wav
+Code/AI/**/*.mp3
+Code/AI/**/*.m4a
+
+# AI model checkpoints
+*.onnx
+*.pt
+*.pth
+*.h5
+*.ckpt
+
+Code/AI/checkpoints/
+Code/AI/weights/
+
+
+############################
+# Database
+############################
+
+*.db
+*.sqlite
+*.sqlite3
+
+database/*.sql.bak
+database/dump*.sql
+
+mysql-data/
+
+
+############################
+# Uploads / Generated Files
+############################
+
+Code/Server/uploads/
+uploads/
+
+reports/
+!Code/Client/**/reports/
+
+**/exports/*.pdf
+**/exports/*.xlsx
+**/exports/*.csv
+
+
+############################
+# Docker
+############################
+
+docker-compose.override.yml
+
+docker-data/
+docker-volumes/
+
+
+############################
+# Runtime
+############################
+
+scratch/
+*.pid
+*.seed
+
+*.tmp
+*.bak
+*.swp
+*.swo
+
+
+############################
+# Certificates & Secrets
+############################
+
+.plan/
+.agents/
+
+*.pem
+*.key
+*.crt
+
+secret/
+secrets/
+
+**/firebase-service-account*.json
+**/*credentials*.json
+**/*service-account*.json
