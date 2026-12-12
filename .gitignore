@@ -230,3 +230,8 @@ secrets/
 **/firebase-service-account*.json
 **/*credentials*.json
 **/*service-account*.json
+
+# Postman local workspace & globals
+.postman/
+postman/globals/
+
