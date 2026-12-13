@@ -1,20 +1,30 @@
 {
   "siteUrl": "https://software-testing-hbdt.atlassian.net",
+  "githubRepo": "https://github.com/Sleepy2608/software-testing",
   "project": {
     "id": "10000",
     "key": "STH",
     "name": "Software Testing HBDT",
-    "previousKey": "SCRUM",
     "style": "next-gen",
-    "boardId": 1
+    "boardId": 1,
+    "workflowColumns": [
+      "To Do",
+      "In Progress",
+      "In Review",
+      "In Test",
+      "Done"
+    ]
   },
   "epics": [
     {
       "key": "STH-5",
-      "code": "EPIC-01",
-      "summary": "Khởi tạo nhóm & Xác định đề tài kiểm thử",
+      "code": "EPIC 1",
+      "summary": "EPIC 1: Khởi tạo nhóm & Xác định đề tài kiểm thử",
       "type": "Epic",
       "priority": "Highest",
+      "dueDate": null,
+      "assignee": null,
+      "reporter": "Nguyễn Lê Huy Tâm",
       "status": "To Do"
     }
   ],
@@ -23,34 +33,95 @@
       "id": 2,
       "name": "STH Sprint 0",
       "state": "active",
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-18",
       "issues": [
         "STH-1",
-        "STH-2"
+        "STH-2",
+        "STH-3",
+        "STH-4",
+        "STH-6"
       ]
+    },
+    {
+      "id": 1,
+      "name": "SCRUM Sprint 1",
+      "state": "future",
+      "startDate": "2026-12-19",
+      "endDate": "2026-12-25",
+      "issues": []
     }
   ],
   "issues": [
     {
       "key": "STH-1",
-      "previousKey": "SCRUM-1",
       "summary": "Clone project để làm testing",
       "type": "Task",
       "storyPoints": 2,
       "priority": "Highest",
-      "status": "To Do",
-      "epic": "STH-5",
-      "sprint": "STH Sprint 0"
+      "dueDate": "2026-12-12",
+      "status": "Done",
+      "epic": "EPIC 1: Khởi tạo nhóm & Xác định đề tài kiểm thử",
+      "epicKey": "STH-5",
+      "sprint": "STH Sprint 0",
+      "assignee": "Nguyễn Lê Huy Tâm",
+      "reporter": "Nguyễn Lê Huy Tâm"
     },
     {
       "key": "STH-2",
-      "previousKey": "SCRUM-2",
       "summary": "Xác nhận thành viên nhóm và nộp danh sách",
       "type": "Task",
       "storyPoints": 1,
       "priority": "Highest",
+      "dueDate": "2026-12-12",
+      "status": "Done",
+      "epic": "EPIC 1: Khởi tạo nhóm & Xác định đề tài kiểm thử",
+      "epicKey": "STH-5",
+      "sprint": "STH Sprint 0",
+      "assignee": "Nguyễn Lê Huy Tâm",
+      "reporter": "Nguyễn Lê Huy Tâm"
+    },
+    {
+      "key": "STH-3",
+      "summary": "Xác nhận và giúp các thành viên đều chạy được dự án",
+      "type": "Task",
+      "storyPoints": 3,
+      "priority": "Highest",
+      "dueDate": "2026-12-18",
       "status": "In Progress",
-      "epic": "STH-5",
-      "sprint": "STH Sprint 0"
+      "epic": "EPIC 1: Khởi tạo nhóm & Xác định đề tài kiểm thử",
+      "epicKey": "STH-5",
+      "sprint": "STH Sprint 0",
+      "assignee": "Nguyễn Lê Huy Tâm",
+      "reporter": "Nguyễn Lê Huy Tâm"
+    },
+    {
+      "key": "STH-4",
+      "summary": "Xác định các file tài liệu SRS và Testing có sẵn",
+      "type": "Task",
+      "storyPoints": 3,
+      "priority": "Highest",
+      "dueDate": "2026-12-18",
+      "status": "Done",
+      "epic": "EPIC 1: Khởi tạo nhóm & Xác định đề tài kiểm thử",
+      "epicKey": "STH-5",
+      "sprint": "STH Sprint 0",
+      "assignee": "Nguyễn Lê Huy Tâm",
+      "reporter": "Nguyễn Lê Huy Tâm"
+    },
+    {
+      "key": "STH-6",
+      "summary": "Tạo repo github và thêm các thành viên",
+      "type": "Task",
+      "storyPoints": 1,
+      "priority": "Highest",
+      "dueDate": "2026-12-12",
+      "status": "Done",
+      "epic": "EPIC 1: Khởi tạo nhóm & Xác định đề tài kiểm thử",
+      "epicKey": "STH-5",
+      "sprint": "STH Sprint 0",
+      "assignee": "Nguyễn Lê Huy Tâm",
+      "reporter": "Nguyễn Lê Huy Tâm"
     }
   ]
 }
