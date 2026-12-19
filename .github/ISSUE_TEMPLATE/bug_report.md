@@ -1,37 +1,37 @@
 ---
-name: "🐛 Báo Cáo Lỗi (Bug Report)"
-about: "Thông báo lỗi kỹ thuật, sự cố giao diện hoặc sai sót tính toán nghiệp vụ"
+name: "Báo lỗi"
+about: "Báo lỗi kỹ thuật, giao diện hoặc sai số nghiệp vụ"
 title: "[BUG] "
 labels: ["bug"]
 assignees: []
 ---
 
-### 1. Mô tả sự cố (Bug Description)
-<!-- Mô tả ngắn gọn, rõ ràng về lỗi bạn đang gặp phải -->
+### Mô tả lỗi
+Ghi ngắn gọn lỗi đang gặp.
 
-### 2. Các bước tái hiện (Steps to Reproduce)
-1. Đăng nhập tài khoản với vai trò: (Chủ hộ / Quản lý / Nhân viên / Admin)
-2. Truy cập vào trang: `...`
-3. Thao tác thực hiện: `...`
-4. Quan sát lỗi phát sinh: `...`
+### Cách tái hiện
+1. Đăng nhập với vai trò (Chủ hộ / Quản lý / Nhân viên / Admin):
+2. Mở trang: `...`
+3. Làm thao tác: `...`
+4. Kết quả gặp lỗi: `...`
 
-### 3. Hành vi kỳ vọng vs Hành vi thực tế (Expected vs Actual)
-* **Kỳ vọng:** Hệ thống nên phản hồi như thế nào?
-* **Thực tế:** Hệ thống hiển thị gì hoặc báo lỗi ra sao?
+### Mong đợi và thực tế
+- Mong đợi: hệ thống đáng lẽ phải xử lý hoặc hiển thị thế nào?
+- Thực tế: chuyện gì đang xảy ra?
 
-### 4. Phân hệ bị ảnh hưởng (Affected Module)
+### Phân hệ liên quan
 - [ ] Bán hàng nhanh (POS tại quầy)
-- [ ] Quản lý Kho & Nhập hàng
+- [ ] Quản lý kho và nhập hàng
 - [ ] Kế toán Thông tư 88 (Sổ S1, S2, S4)
 - [ ] Trợ lý AI đọc đơn tự động
-- [ ] Cổng thanh toán SePay / VietQR
-- [ ] Quản lý Nhân viên & Khách hàng
-- [ ] Cổng Quản trị hệ thống (Admin)
+- [ ] Thanh toán SePay / VietQR
+- [ ] Quản lý nhân viên và khách hàng
+- [ ] Trang quản trị (Admin)
 
-### 5. Môi trường phát sinh (Environment)
-* **Trình duyệt & Phiên bản:** (Chrome / Edge / Safari / Firefox)
-* **Thiết bị:** (Desktop / Laptop / Mobile / Tablet)
-* **Hệ điều hành:** (Windows 11 / macOS / Ubuntu)
+### Môi trường
+- Trình duyệt / phiên bản:
+- Thiết bị:
+- Hệ điều hành:
 
-### 6. Ảnh chụp màn hình hoặc Log (Screenshots / Logs)
-<!-- Kéo thả ảnh chụp màn hình hoặc dán log console/server vào đây nếu có -->
+### Ảnh chụp màn hình hoặc log
+<!-- Kéo thả ảnh hoặc dán log console/server vào đây nếu có -->
