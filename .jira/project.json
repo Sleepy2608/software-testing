@@ -25,14 +25,14 @@
       "dueDate": null,
       "assignee": null,
       "reporter": "Nguyễn Lê Huy Tâm",
-      "status": "To Do"
+      "status": "Done"
     }
   ],
   "sprints": [
     {
       "id": 2,
       "name": "STH Sprint 0",
-      "state": "active",
+      "state": "closed",
       "startDate": "2026-12-12",
       "endDate": "2026-12-18",
       "issues": [
@@ -88,7 +88,7 @@
       "storyPoints": 3,
       "priority": "Highest",
       "dueDate": "2026-12-18",
-      "status": "In Progress",
+      "status": "Done",
       "epic": "EPIC 1: Khởi tạo nhóm & Xác định đề tài kiểm thử",
       "epicKey": "STH-5",
       "sprint": "STH Sprint 0",
