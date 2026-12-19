@@ -5,7 +5,7 @@ Vietnamese: Nền tảng hỗ trợ chuyển đổi số cho hộ kinh doanh
 
 # 0. Tổng quát
 
-- Nội dung tài liệu được chi tiết hóa và chuẩn hóa dựa vào tài liệu gốc [topic-requirements.txt](topic-requirements.txt).
+- Nội dung tài liệu được chi tiết hóa và chuẩn hóa dựa vào tài liệu gốc [topic-requirements.md](topic-requirements.md).
 - Các thay đổi / bổ sung chi tiết so với tài liệu gốc:
   * **Phân tầng vai trò Quản lý / Chuyên viên (`Manager`):** 
     - Tài liệu gốc chỉ định nghĩa 3 vai trò người dùng (`Employee`, `Owner`, `Administrator`).

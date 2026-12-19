@@ -45,7 +45,7 @@ docs/
 | Thư mục / Tài liệu | Phiên bản | Nội dung cốt lõi |
 | :--- | :---: | :--- |
 | [requirements/detailed-topic-requirements.md](requirements/detailed-topic-requirements.md) | v1.1 | Phân tích bài toán thực tế của hộ kinh doanh cá thể Nhóm 1 & Nhóm 2 theo Quyết định 3389/QĐ-BTC, nỗi đau quản lý thủ công bằng sổ tay. |
-| [requirements/topic-requirements.txt](requirements/topic-requirements.txt) | v1.0 | Đề cương yêu cầu gốc của đề tài môn học Lập trình Java. |
+| [requirements/topic-requirements.md](requirements/topic-requirements.md) | v1.0 | Đề cương yêu cầu gốc của đề tài môn học Lập trình Java. |
 | [user-requirements/user-requirements.md](user-requirements/user-requirements.md) | v1.3 | Hệ thống User Stories và ma trận yêu cầu chức năng theo 4 vai trò (Owner, Employee, Manager, Admin). |
 | [software-requirement-specification/software-requirement-specification.md](software-requirement-specification/software-requirement-specification.md) | **v1.4** | **Tài liệu Đặc tả Yêu cầu Phần mềm (SRS)** chuẩn IEEE 830: 13 phân hệ chức năng, yêu cầu phi chức năng (NFR), tích hợp cổng thanh toán SePay, AI OCR/NLP và ma trận truy vết (Traceability Matrix). |
 
