@@ -78,22 +78,22 @@ public class SeedService {
 
     @Transactional
     public SeedConfig snapshot(String tableName) {
-        validateTable(tableName);
+        String safeTable = validateTable(tableName);
 
-        List<Map<String, Object>> current = jdbcTemplate.queryForList("SELECT * FROM " + quote(tableName));
-        List<Map<String, Object>> rows = mergeWithExisting(tableName, current);
+        List<Map<String, Object>> current = jdbcTemplate.queryForList("SELECT * FROM " + quote(safeTable));
+        List<Map<String, Object>> rows = mergeWithExisting(safeTable, current);
 
         // Version moi = version cao nhat hien co (trong DB hoac file) + 1
-        long newVersion = Math.max(existingVersionInDb(tableName), versionInFile(tableName)) + 1;
+        long newVersion = Math.max(existingVersionInDb(safeTable), versionInFile(safeTable)) + 1;
 
-        String filePath = "seed/" + tableName + ".json";
-        String json = writeJson(tableName, rows, newVersion);
-        writeFile(tableName, json);
+        String filePath = "seed/" + safeTable + ".json";
+        String json = writeJson(safeTable, rows, newVersion);
+        writeFile(safeTable, json);
         String checksum = sha256(json);
 
-        SeedConfig config = configRepository.findByTableName(tableName)
+        SeedConfig config = configRepository.findByTableName(safeTable)
                 .orElseGet(() -> SeedConfig.builder()
-                        .tableName(tableName)
+                        .tableName(safeTable)
                         .seedOrder(nextOrder())
                         .enabled(true)
                         .build());
@@ -317,16 +317,17 @@ public class SeedService {
         return v == null ? "" : String.valueOf(v);
     }
 
-    private void validateTable(String tableName) {
+    private String validateTable(String tableName) {
         if (tableName == null || !tableName.matches("[A-Za-z0-9_]+")) {
             throw new IllegalArgumentException("Ten bang khong hop le: " + tableName);
         }
         if (PROTECTED_TABLES.contains(tableName.toLowerCase())) {
             throw new IllegalArgumentException("Bang [" + tableName + "] khong duoc phep snapshot (bao mat).");
         }
-        if (!listTables().contains(tableName)) {
-            throw new IllegalArgumentException("Bang [" + tableName + "] khong ton tai.");
-        }
+        return listTables().stream()
+                .filter(existing -> existing.equals(tableName))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Bang [" + tableName + "] khong ton tai."));
     }
 
     private boolean isValidTable(String tableName) {
