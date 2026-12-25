@@ -98,7 +98,7 @@ def _extract_customer(text: str) -> tuple[Optional[str], str]:
                 title, name = groups
                 # Avoid matching numbers as names e.g. "ba bao"
                 if name.lower() in ("ba", "bốn", "năm", "sáu") and re.search(
-                    r"\b" + name + r"\s+(bao|thùng|hộp|chai|lon|kg)", text, re.I
+                    r"\b" + re.escape(name) + r"\s+(bao|thùng|hộp|chai|lon|kg)", text, re.I
                 ):
                     continue
                 customer = f"{title.strip()} {name.strip()}"
@@ -172,9 +172,14 @@ def _extract_items(text: str) -> tuple[list[ExtractedItem], list[str]]:
     items: list[ExtractedItem] = []
     ambiguities: list[str] = []
 
-    # Pre-split compound sentences on conjunctions: "," ";" "và" "với" "kèm" "cộng" "\n"
+    # Collapse horizontal whitespace first so the conjunction splitter stays linear-time.
+    normalized_text = re.sub(r"[ \t]+", " ", text)
     # Use negative lookaround (?<!\d)[,;](?!\d) so decimal numbers like '2,5' are not split
-    segments = re.split(r"(?<!\d)[,;](?!\d)|\n|\s+(?:và|với|cộng thêm|kèm theo)\s+", text, flags=re.IGNORECASE)
+    segments = re.split(
+        r"(?<!\d)[,;](?!\d)|\n| (?:và|với|cộng thêm|kèm theo) ",
+        normalized_text,
+        flags=re.IGNORECASE,
+    )
 
     unit_pattern = "|".join(re.escape(u) for u in UNITS)
     num_word_pattern = "|".join(re.escape(w) for w in NUMBER_WORDS.keys())

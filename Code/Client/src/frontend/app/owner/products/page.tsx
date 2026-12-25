@@ -142,6 +142,22 @@ export default function ProductManagementPage() {
   // Image Upload State
   const [selectedImageFile, setSelectedImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string>('');
+  const safeImagePreview = useMemo(() => {
+    const trimmed = imagePreview.trim();
+    if (!trimmed) return '';
+    if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return trimmed;
+    if (trimmed.startsWith('blob:')) return trimmed;
+    if (/^data:image\/(?:png|jpeg|jpg|webp|gif);/i.test(trimmed)) return trimmed;
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+        return parsed.toString();
+      }
+    } catch {
+      return '';
+    }
+    return '';
+  }, [imagePreview]);
   const [imageInputTab, setImageInputTab] = useState<'upload' | 'url'>('upload');
   const [isDragging, setIsDragging] = useState(false);
   const [imageError, setImageError] = useState('');
@@ -945,12 +961,12 @@ export default function ProductManagementPage() {
                 </div>
               )}
 
-              {imagePreview ? (
+              {safeImagePreview ? (
                 /* PREVIEW CARD */
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 transition">
                   <div className="relative group">
                     <img
-                      src={imagePreview}
+                      src={safeImagePreview}
                       alt="Xem trước ảnh sản phẩm"
                       className="h-28 w-28 rounded-xl border border-slate-200 bg-white object-cover shadow-xs"
                       onError={() => {
@@ -980,7 +996,7 @@ export default function ProductManagementPage() {
                       </p>
                     ) : (
                       <p className="text-xs text-slate-500 font-mono truncate">
-                        {imagePreview}
+                        {safeImagePreview}
                       </p>
                     )}
                     <p className="text-xs text-slate-400">
