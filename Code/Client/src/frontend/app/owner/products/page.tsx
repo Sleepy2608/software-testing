@@ -145,13 +145,22 @@ export default function ProductManagementPage() {
   const safeImagePreview = useMemo(() => {
     const trimmed = imagePreview.trim();
     if (!trimmed) return '';
-    if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return trimmed;
-    if (trimmed.startsWith('blob:')) return trimmed;
-    if (/^data:image\/(?:png|jpeg|jpg|webp|gif);/i.test(trimmed)) return trimmed;
+    const dataMatch = trimmed.match(/^data:image\/(png|jpeg|jpg|webp|gif);base64,([A-Za-z0-9+/=]+)$/i);
+    if (dataMatch) {
+      return `data:image/${dataMatch[1].toLowerCase()};base64,${dataMatch[2]}`;
+    }
+    if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+      try {
+        const parsed = new URL(trimmed, 'http://localhost');
+        return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+      } catch {
+        return '';
+      }
+    }
     try {
       const parsed = new URL(trimmed);
-      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-        return parsed.toString();
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:' || parsed.protocol === 'blob:') {
+        return encodeURI(decodeURI(parsed.href));
       }
     } catch {
       return '';
