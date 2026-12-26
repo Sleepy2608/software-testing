@@ -9,20 +9,20 @@
 ## 2. Clone source code
 
 ```
-git clone https://github.com/Sleepy2608/Platform-to-support-digital-transformation-for-household-businesses.git
+git clone https://github.com/Sleepy2608/software-testing.git
 ```
 
 ## 3. Cấu hình `.env` cho server
 Tạo file `Code/Server/.env`:
 ```env
 DB_HOST=<host>
-DB_PORT=3000
+DB_PORT=3306
 DB_NAME=<dbname>
 DB_USERNAME=<username>
 DB_PASSWORD=<password>
 ```
 
-Vào mục Edit Configurations -> Chọn Evironment variables -> Thêm file .env vừa tạo
+Vào mục Edit Configurations -> Chọn Environment variables -> Thêm file .env vừa tạo
 
 ## 4. Chạy nhanh bằng file `.bat`
 
