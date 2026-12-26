@@ -16,7 +16,7 @@
 > [!CAUTION]
 > **ĐƯỜNG DẪN THƯ MỤC TUYỆT ĐỐI KHÔNG CHỨA DẤU TIẾNG VIỆT HOẶC KHOẢNG TRẮNG:**
 > - **Sai:** `D:\Đồ Án\Nền Tảng HBDT\...` hoặc `C:\Users\Tên Người Dùng\Project\...` (chứa dấu/dấu cách).
-> - **Đúng:** `D:\Projects\Platform-to-support-digital-transformation-for-household-businesses`
+> - **Đúng:** `D:\Projects\software-testing`
 > - **Nguyên nhân:** Bộ biên dịch Java (JDK) và các công cụ build (Maven/Gradle) trên hệ điều hành Windows rất dễ văng lỗi `Could not find or load main class` hoặc lỗi nạp file class nếu đường dẫn chứa ký tự Unicode có dấu.
 
 ---
@@ -52,8 +52,8 @@
 ### 2.1 Clone Repository
 Mở PowerShell hoặc Git Bash và gõ lệnh:
 ```bat
-git clone https://github.com/Sleepy2608/Platform-to-support-digital-transformation-for-household-businesses.git
-cd Platform-to-support-digital-transformation-for-household-businesses
+git clone https://github.com/Sleepy2608/software-testing.git
+cd software-testing
 ```
 
 ### 2.2 Cấu hình biến môi trường Backend (`Code/Server/.env`)
@@ -109,7 +109,7 @@ AI_SERVICE_WORK_DIR=../AI
 4. **Nạp biến môi trường `.env`:**
    - Chạy thử `HbdtApplication` một lần để tạo Run Configuration.
    - Chọn `Edit Configurations...` → Tại mục **Environment variables**, trỏ đến file `Code/Server/.env` (hoặc cài đặt plugin *EnvFile* trong IntelliJ).
-5. **Đảm bảo đường dẫn dự án hợp lệ:** Không đặt project dưới thư mục chứa tiếng Việt hoặc khoảng trắng; ưu tiên `D:\Projects\Platform-to-support-digital-transformation-for-household-businesses`.
+5. **Đảm bảo đường dẫn dự án hợp lệ:** Không đặt project dưới thư mục chứa tiếng Việt hoặc khoảng trắng; ưu tiên `D:\Projects\software-testing`.
 
 ### 2.4 Khởi chạy Backend (Spring Boot API)
 **Cách 1: Khởi chạy bằng IntelliJ IDEA (Đơn giản nhất)**
@@ -310,7 +310,7 @@ BAI_TIMEOUT_SECONDS=25
 **Bước 2 — Kiểm tra cấu hình rồi chạy:**
 
 ```bash
-cd Platform-to-support-digital-transformation-for-household-businesses
+cd software-testing
 docker compose config
 docker compose up -d --build
 ```

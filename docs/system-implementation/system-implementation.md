@@ -183,7 +183,7 @@ Hệ thống tuân theo các nguyên tắc chính:
 ## 4. Tổ chức mã nguồn
 
 ```text
-Platform-to-support-digital-transformation-for-household-businesses/
+software-testing/
 ├── Code/
 │   ├── Server/                         # Backend Spring Boot
 │   │   ├── src/main/java/com/hbdt/

@@ -1,8 +1,8 @@
 # 📚 TỔNG HỢP TOÀN BỘ TÀI LIỆU DỰ ÁN HBDT (MASTER DOCUMENTATION INDEX)
 
 > **Dự án:** Nền tảng Hỗ trợ Chuyển đổi Số cho Hộ Kinh doanh (Platform to Support Digital Transformation for Household Businesses - HBDT)  
-> **Phiên bản tài liệu:** 2.7 (Chuẩn hóa Production, OpenAPI 3.0 & Jira API Automation)  
-> **Ngày cập nhật:** 29/11/2026  
+> **Phiên bản tài liệu:** 2.8 (Đồng bộ Software Testing, CI/CD Coverage & Bảo mật tĩnh)  
+> **Ngày cập nhật:** 26/12/2026  
 > **Trạng thái:** 14/14 Epic hoàn thành (100% `Done` trên Jira), 45/45 Test Cases thông qua (`Passed`), 3/3 CI/CD Jobs xanh lá (`Success`).
 
 ---
@@ -45,9 +45,9 @@ docs/
 | Thư mục / Tài liệu | Phiên bản | Nội dung cốt lõi |
 | :--- | :---: | :--- |
 | [requirements/detailed-topic-requirements.md](requirements/detailed-topic-requirements.md) | v1.1 | Phân tích bài toán thực tế của hộ kinh doanh cá thể Nhóm 1 & Nhóm 2 theo Quyết định 3389/QĐ-BTC, nỗi đau quản lý thủ công bằng sổ tay. |
-| [requirements/topic-requirements.md](requirements/topic-requirements.md) | v1.0 | Đề cương yêu cầu gốc của đề tài môn học Lập trình Java. |
+| [requirements/topic-requirements.md](requirements/topic-requirements.md) | v1.0 | Đề cương yêu cầu gốc của đề tài (đổi từ `.txt` sang `.md` để tránh Dependabot `pip` quét nhầm). |
 | [user-requirements/user-requirements.md](user-requirements/user-requirements.md) | v1.3 | Hệ thống User Stories và ma trận yêu cầu chức năng theo 4 vai trò (Owner, Employee, Manager, Admin). |
-| [software-requirement-specification/software-requirement-specification.md](software-requirement-specification/software-requirement-specification.md) | **v1.4** | **Tài liệu Đặc tả Yêu cầu Phần mềm (SRS)** chuẩn IEEE 830: 13 phân hệ chức năng, yêu cầu phi chức năng (NFR), tích hợp cổng thanh toán SePay, AI OCR/NLP và ma trận truy vết (Traceability Matrix). |
+| [software-requirement-specification/software-requirement-specification.md](software-requirement-specification/software-requirement-specification.md) | **v1.5** | **Tài liệu Đặc tả Yêu cầu Phần mềm (SRS)** chuẩn IEEE 830: 12 phân hệ chức năng (`HBDT-01` đến `HBDT-12`), 16 yêu cầu phi chức năng (`NFR-01` đến `NFR-16`), tích hợp cổng thanh toán SePay, AI OCR/NLP, bảo mật CI/CD và ma trận truy vết. |
 
 ---
 
@@ -165,6 +165,9 @@ docs/
    - Chuyển đổi giấy phép toàn bộ dự án sang **MIT License** (`LICENSE`), ban hành `CHANGELOG.md` chuẩn Keep a Changelog v1.1.0 và phát hành bản phát hành chính thức `v1.0.0`.
 8. **Chuẩn hóa Triển khai Toàn diện qua Docker Compose:**
    - Hệ thống container đồng bộ định danh `hbdt-*` (`hbdt-mysql`, `hbdt-backend`, `hbdt-ai-service`, `hbdt-frontend`), cấu hình database `household_business_platform`, volume dữ liệu độc lập và mạng nội bộ `hbdt-network`.
+9. **Tăng cường Kiểm thử & Bảo mật CI/CD (Tháng 12/2026):**
+   - Nâng cấp GitHub Actions với báo cáo độ phủ (JaCoCo Backend, `npm run test:coverage` Frontend, `coverage` + `test_api.py` AI Service), `docker compose build`, Gitleaks secret scan, quyền tối thiểu `permissions: contents: read` và CodeQL SAST.
+   - Siết bảo mật đầu vào (`SeedService`, `heuristic_parser.py`, `safeImagePreview` trong product modal) và đổi `topic-requirements.txt` sang `.md` để Dependabot `pip` không quét nhầm.
 
 ---
 *Tài liệu được quản lý tập trung và đồng bộ hóa với toàn bộ mã nguồn của dự án HBDT Platform.*

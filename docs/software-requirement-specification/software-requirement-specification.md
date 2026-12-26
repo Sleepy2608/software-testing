@@ -1,4 +1,4 @@
-# ĐẶC TẢ YÊU CẦU PHẦN MỀM (SOFTWARE REQUIREMENT SPECIFICATION — SRS)
+# ĐẶC TẢ YÊU CẦU PHẦN MỀM (SOFTWARE REQUIREMENT SPECIFICATION: SRS)
 
 # Nền tảng Hỗ trợ Chuyển đổi Số cho Hộ Kinh doanh
 
@@ -8,13 +8,13 @@
 
 **Viết tắt:** HBDT
 
-**Phiên bản:** 1.3
+**Phiên bản:** 1.5
 
 **Loại tài liệu:** Đặc tả yêu cầu phần mềm
 
-**Môn học:** Lập trình Java
+**Môn học:** Kiểm thử phần mềm (Software Testing) - kế thừa mã nguồn từ đồ án Lập trình Java
 
-**Cập nhật gần đây:** 04/11/2026
+**Cập nhật gần đây:** 26/12/2026
 
 ---
 
@@ -153,13 +153,13 @@ Hệ thống cung cấp các chức năng chính sau.
 
 ### Cổng thông tin công cộng (Public Portal)
 
-- Trang giới thiệu (Trang giới thiệu)
+- Trang giới thiệu
 - Giới thiệu tính năng
 - Thông tin giá cả
 - Đăng ký tài khoản Chủ hộ kinh doanh
 - Thiết lập hồ sơ kinh doanh
 
-### Xác thực (Xác thực)
+### Xác thực
 
 - Đăng nhập
 - Đăng xuất
@@ -168,7 +168,7 @@ Hệ thống cung cấp các chức năng chính sau.
 - Xử lý refresh token và 401 khi token hết hạn
 - Phân quyền theo vai trò
 
-### Quản lý gói thuê bao (Quản lý gói thuê bao)
+### Quản lý gói thuê bao
 
 - Đăng ký thuê bao
 - Chọn gói dịch vụ
@@ -181,15 +181,15 @@ Hệ thống cung cấp các chức năng chính sau.
 - Quản lý gói đăng ký của Owner từ vai trò Manager
 - Theo dõi trạng thái subscription và lịch sử thay đổi gói
 
-### Quản lý sản phẩm (Quản lý sản phẩm)
+### Quản lý sản phẩm
 
 - Quản lý sản phẩm (CRUD)
 - Quản lý danh mục
 - Nhiều đơn vị tính
 - Định giá sản phẩm
-- Hình ảnh sản phẩm
+- Hình ảnh sản phẩm (upload file và URL đã lọc scheme an toàn)
 
-### Quản lý tồn kho (Quản lý tồn kho)
+### Quản lý tồn kho
 
 - Nhập kho
 - Điều chỉnh tồn kho
@@ -197,14 +197,14 @@ Hệ thống cung cấp các chức năng chính sau.
 - Tính toán tồn kho hiện tại
 - Cảnh báo tồn kho thấp
 
-### Quản lý khách hàng (Quản lý khách hàng)
+### Quản lý khách hàng
 
 - Quản lý khách hàng (CRUD)
 - Lịch sử mua hàng
 - Quản lý công nợ
 - Lịch sử thanh toán công nợ
 
-### Quản lý bán hàng (Quản lý bán hàng)
+### Quản lý bán hàng
 
 - Bán hàng tại quầy
 - Xác nhận đơn hàng
@@ -212,7 +212,7 @@ Hệ thống cung cấp các chức năng chính sau.
 - In hóa đơn bán hàng
 - Lịch sử đơn hàng
 
-### Đơn hàng AI (Đơn hàng nháp do AI tạo)
+### Đơn hàng nháp do AI tạo
 
 - Nhập liệu văn bản
 - Nhập liệu giọng nói
@@ -223,7 +223,7 @@ Hệ thống cung cấp các chức năng chính sau.
 - Ghép khách hàng
 - Thông báo thời gian thực
 
-### Ghi sổ kế toán tự động (Ghi sổ kế toán tự động)
+### Ghi sổ kế toán tự động
 
 - Ghi sổ bán hàng
 - Ghi sổ tồn kho
@@ -231,7 +231,7 @@ Hệ thống cung cấp các chức năng chính sau.
 - Tạo báo cáo kế toán
 - Tạo báo cáo tài chính
 
-### Báo cáo & Phân tích (Báo cáo và phân tích)
+### Báo cáo và phân tích
 
 - Báo cáo doanh thu
 - Revenue ledger chi tiết theo ngày / theo hóa đơn
@@ -243,7 +243,7 @@ Hệ thống cung cấp các chức năng chính sau.
 - Biểu đồ
 - Theo dõi stock adjustment và bookkeeping tự động
 
-### Quản trị viên (Quản trị viên)
+### Quản trị viên
 
 - Quản lý tài khoản Chủ hộ kinh doanh
 - Định giá gói thuê bao
@@ -306,26 +306,29 @@ Cơ bản
 
 ### Backend (Máy chủ)
 
-- Java 21
-- Spring Boot 3.x
-- Maven
+- Java 21 (Temurin / OpenJDK 21 LTS)
+- Spring Boot `3.3.0`
+- Maven (Maven Wrapper `mvnw`)
+- Springdoc OpenAPI `2.5.0` (`/swagger-ui.html`, `/v3/api-docs`)
+- Spring Boot Actuator (`/actuator/health`, `/actuator/info`)
 
-### giao diện người dùng
+### Giao diện người dùng (Frontend)
 
-- React 18+ (Vite)
-- TypeScript
+- Next.js `16.2.11`
+- React `19.2.4`
+- TypeScript `5`
+- Tailwind CSS `4`
 - HTML5 / CSS3
 
 ### Dịch vụ AI
 
-- Python
-- FastAPI
-- Chuyển giọng nói thành văn bản (Chuyển giọng nói thành văn bản)
-- Xử lý ngôn ngữ tự nhiên (NLP)
+- Python `3.12`
+- FastAPI / Uvicorn
+- Xử lý ngôn ngữ tự nhiên (NLP) và bộ phân tích heuristic regex dự phòng (tuyến tính, chống ReDoS)
 
 ### Cơ sở dữ liệu
 
-- MySQL 5.7+
+- MySQL `8.0`
 
 ### Trình duyệt hỗ trợ
 
@@ -333,10 +336,11 @@ Cơ bản
 - Microsoft Edge
 - Mozilla Firefox
 
-### Triển khai
+### Triển khai và CI/CD
 
-- Docker
-- Docker Compose
+- Docker & Docker Compose (`hbdt-mysql`, `hbdt-backend`, `hbdt-ai-service`, `hbdt-frontend`)
+- GitHub Actions (`.github/workflows/ci.yml`): kiểm thử tự động Backend (JaCoCo coverage), Frontend (`npm run test:coverage`, `npx tsc --noEmit`, `npm run build`, `npm audit`), AI Service (`coverage`, `test_api.py`), Docker Compose build, Gitleaks secret scan với quyền tối thiểu `permissions: contents: read`
+- GitHub CodeQL (SAST Default setup) cho Java/Kotlin, JavaScript/TypeScript, Python và GitHub Actions
 
 ---
 
@@ -364,15 +368,17 @@ Hệ thống được phát triển bằng các công nghệ sau.
 
 | Thành phần | Công nghệ | Phiên bản |
 |-----------|-----------|---------|
-| Khung Backend | Java Spring Boot | 3.x (JDK 21) |
-| Khung giao diện người dùng | React (Vite) với TypeScript | React 18+ |
-| Cơ sở dữ liệu | MySQL | 5.7+ |
-| Dịch vụ AI | Python FastAPI | — |
-| Bộ nhớ đệm (tùy chọn) | Redis | — |
-| Đóng gói | Docker & Docker Compose | — |
-| Xác thực | JWT (JSON Web Token) | — |
-| Kiến trúc API | RESTful API | — |
-| Giao tiếp thời gian thực | WebSocket | — |
+| Khung Backend | Java Spring Boot | `3.3.0` (JDK 21) |
+| Khung giao diện người dùng | Next.js / React / TypeScript / Tailwind CSS | Next.js `16.2.11`, React `19.2.4`, TS `5`, Tailwind `4` |
+| Cơ sở dữ liệu | MySQL | `8.0` |
+| Dịch vụ AI | Python FastAPI | Python `3.12` |
+| Tài liệu API & giám sát | Springdoc OpenAPI / Actuator | `2.5.0` / Spring Boot Actuator |
+| Bộ nhớ đệm (tùy chọn) | Redis | - |
+| Đóng gói | Docker & Docker Compose | - |
+| Xác thực | JWT (JSON Web Token) | Access & Refresh Token |
+| Kiến trúc API | RESTful API | OpenAPI 3.0 |
+| Giao tiếp thời gian thực | WebSocket / Polling không cache | - |
+| CI/CD & Bảo mật tĩnh | GitHub Actions, JaCoCo, Gitleaks, CodeQL | `permissions: contents: read` |
 
 ### Quy trình phát triển
 
@@ -3181,37 +3187,61 @@ Các yêu cầu phi chức năng sau đây xác định các thuộc tính chấ
 
 ---
 
+## 7.6. Bảo mật mã nguồn, CI/CD và Chất lượng kiểm thử
+
+### NFR-15 Bảo mật mã nguồn tĩnh và kiểm soát đầu vào
+
+| Thuộc tính | Mô tả |
+|-----------|-------------|
+| ID | NFR-15 |
+| Tên | Bảo mật đầu vào, CI/CD và quét SAST/Secret |
+| Mô tả | Hệ thống phải lọc URL xem trước ảnh sản phẩm (`safeImagePreview` chỉ cho phép `/` không có `//`, `blob:`, `http:`, `https:`, `data:image/` base64 chặt), tránh regex injection (`re.escape`) và ReDoS bậc hai trong AI heuristic parser, lấy tên bảng seed chuẩn từ `DatabaseMetaData` allow-list (`SeedService`), và giới hạn quyền GitHub Actions bằng `permissions: contents: read`. |
+| Tiêu chí chấp nhận | CodeQL và Gitleaks chạy trên GitHub Actions không báo cảnh báo `high`/`critical` chưa được xử lý hoặc giải trình kỹ thuật; mọi thao tác CI chạy đúng với quyền tối thiểu. |
+
+---
+
+### NFR-16 Kiểm thử tự động và độ phủ mã nguồn
+
+| Thuộc tính | Mô tả |
+|-----------|-------------|
+| ID | NFR-16 |
+| Tên | Kiểm thử tự động và báo cáo độ phủ trên CI |
+| Mô tả | Cả 3 phân hệ phải có kiểm thử tự động và xuất báo cáo độ phủ trong pipeline CI: Backend dùng Maven/JaCoCo, Frontend dùng `npm run test:coverage` và `npx tsc --noEmit`, AI Service dùng `unittest` + `coverage` (gồm `test_api.py` và `test_heuristic_parser.py`). |
+| Tiêu chí chấp nhận | Pull Request và nhánh `main` vượt qua toàn bộ bước kiểm thử tự động trên GitHub Actions; báo cáo Surefire/JaCoCo được lưu artifact tối thiểu 7 ngày. |
+
+---
+
 # 8. Yêu cầu cơ sở dữ liệu
 
-## 8.1. MySQL — Các bảng chính
+## 8.1. MySQL: Các bảng chính
 
-Hệ thống sử dụng MySQL để lưu trữ tất cả dữ liệu kinh doanh. Các bảng chính sau đây được yêu cầu.
+Hệ thống sử dụng MySQL `8.0` để lưu trữ dữ liệu kinh doanh. Các bảng chính gồm:
 
 | STT | Bảng | Mô tả | Quan hệ chính |
 |-----|------|-------|---------------|
-| 1 | `users` | Tài khoản người dùng (Chủ hộ kinh doanh, Nhân viên, Quản trị viên) | — |
-| 2 | `roles` | Vai trò người dùng | `users` ↔ `roles` (N:N) |
-| 3 | `businesses` | Hồ sơ hộ kinh doanh | `businesses` → `users` (N:1) |
-| 4 | `subscriptions` | Đăng ký gói thuê bao | `subscriptions` → `businesses`, `subscription_plans` |
-| 5 | `subscription_plans` | Định nghĩa gói thuê bao | — |
-| 6 | `subscription_invoices` | Hóa đơn dịch vụ từ thanh toán | `subscription_invoices` → `subscriptions` |
-| 7 | `product_categories` | Quản lý danh mục sản phẩm | — |
-| 8 | `products` | Danh mục sản phẩm | `products` → `businesses`, `product_categories` |
-| 9 | `product_units` | Nhiều đơn vị tính cho mỗi sản phẩm | `product_units` → `products` |
-| 10 | `inventory_transactions` | Ghi nhận nhập/xuất kho | `inventory_transactions` → `products`, `businesses` |
-| 11 | `inventory_balance` | Số lượng tồn kho hiện tại | `inventory_balance` → `products`, `product_units` |
-| 12 | `customers` | Thông tin khách hàng và số dư công nợ | `customers` → `businesses` |
-| 13 | `debt_transactions` | Sổ nhật ký giao dịch công nợ (phát sinh nợ, thanh toán, điều chỉnh, đảo nợ) | `debt_transactions` → `businesses`, `customers`, `orders`, `users` |
-| 14 | `orders` | Đơn bán hàng | `orders` → `businesses`, `customers`, `users` |
-| 16 | `order_items` | Chi tiết sản phẩm trong đơn hàng | `order_items` → `orders`, `products` |
-| 17 | `draft_orders` | Đơn hàng nháp do AI tạo | `draft_orders` → `businesses`, `customers` |
-| 18 | `draft_order_items` | Chi tiết sản phẩm trong đơn nháp | `draft_order_items` → `draft_orders`, `products` |
-| 19 | `accounting_ledger` | Bút toán ghi sổ kế toán tự động | `accounting_ledger` → `orders`, `businesses` |
-| 20 | `accounting_reports` | Báo cáo kế toán đã tạo | `accounting_reports` → `businesses` |
-| 21 | `report_templates` | Phiên bản mẫu báo cáo kế toán | — |
-| 22 | `notifications` | Thông báo hệ thống thời gian thực | `notifications` → `users` |
-| 23 | `audit_logs` | Nhật ký kiểm toán cho thao tác nhạy cảm | `audit_logs` → `users` |
-| 24 | `ai_config` | Cấu hình dịch vụ AI | — |
+| 1 | `users` | Tài khoản người dùng (Chủ hộ kinh doanh, Nhân viên, Quản trị viên) | - |
+| 2 | `roles` | Vai trò người dùng | `users` <-> `roles` (N:N) |
+| 3 | `businesses` | Hồ sơ hộ kinh doanh | `businesses` -> `users` (N:1) |
+| 4 | `subscriptions` | Đăng ký gói thuê bao | `subscriptions` -> `businesses`, `subscription_plans` |
+| 5 | `subscription_plans` | Định nghĩa gói thuê bao | - |
+| 6 | `subscription_invoices` | Hóa đơn dịch vụ từ thanh toán | `subscription_invoices` -> `subscriptions` |
+| 7 | `product_categories` | Quản lý danh mục sản phẩm | - |
+| 8 | `products` | Danh mục sản phẩm | `products` -> `businesses`, `product_categories` |
+| 9 | `product_units` | Nhiều đơn vị tính cho mỗi sản phẩm | `product_units` -> `products` |
+| 10 | `inventory_transactions` | Ghi nhận nhập/xuất kho | `inventory_transactions` -> `products`, `businesses` |
+| 11 | `inventory_balance` | Số lượng tồn kho hiện tại | `inventory_balance` -> `products`, `product_units` |
+| 12 | `customers` | Thông tin khách hàng và số dư công nợ | `customers` -> `businesses` |
+| 13 | `debt_transactions` | Sổ nhật ký giao dịch công nợ (phát sinh nợ, thanh toán, điều chỉnh, đảo nợ) | `debt_transactions` -> `businesses`, `customers`, `orders`, `users` |
+| 14 | `orders` | Đơn bán hàng | `orders` -> `businesses`, `customers`, `users` |
+| 15 | `order_items` | Chi tiết sản phẩm trong đơn hàng | `order_items` -> `orders`, `products` |
+| 16 | `draft_orders` | Đơn hàng nháp do AI tạo | `draft_orders` -> `businesses`, `customers` |
+| 17 | `draft_order_items` | Chi tiết sản phẩm trong đơn nháp | `draft_order_items` -> `draft_orders`, `products` |
+| 18 | `accounting_ledger` | Bút toán ghi sổ kế toán tự động | `accounting_ledger` -> `orders`, `businesses` |
+| 19 | `accounting_reports` | Báo cáo kế toán đã tạo | `accounting_reports` -> `businesses` |
+| 20 | `report_templates` | Phiên bản mẫu báo cáo kế toán | - |
+| 21 | `notifications` | Thông báo hệ thống thời gian thực | `notifications` -> `users` |
+| 22 | `audit_logs` | Nhật ký kiểm toán cho thao tác nhạy cảm | `audit_logs` -> `users` |
+| 23 | `ai_config` | Cấu hình dịch vụ AI | - |
 
 ## 8.2. Redis — Cấu trúc Cache (Tùy chọn)
 
@@ -3231,11 +3261,12 @@ Nếu sử dụng Redis cho bộ nhớ đệm, các key pattern sau được khu
 
 # 9. Ma trận truy xuất yêu cầu
 
-## 9.1. Ánh xạ Yêu cầu Người dùng (URD) → SRS
+## 9.1. Ánh xạ Yêu cầu Người dùng (URD) -> SRS
 
 Ma trận sau ánh xạ từng yêu cầu người dùng từ tài liệu URD đến yêu cầu SRS tương ứng.
 
 | Mã URD | Tên yêu cầu URD | Yêu cầu SRS | Module | Độ ưu tiên |
+|---|---|---|---|---|
 | HBDT-NV-01 | Đăng nhập hệ thống | HBDT-03.1 Đăng nhập người dùng | Xác thực | P0 |
 | HBDT-NV-02 | Lập đơn bán hàng tại quầy | HBDT-08.1, HBDT-08.2, HBDT-05.6 | Bán hàng / Sản phẩm | P0 |
 | HBDT-NV-03 | Ghi nhận bán chịu và công nợ | HBDT-07.3 Ghi nhận công nợ khách hàng | Khách hàng & Công nợ | P0 |
@@ -3285,8 +3316,8 @@ Ma trận sau ánh xạ từng yêu cầu người dùng từ tài liệu URD đ
 | HBDT-11 Báo cáo & Phân tích | 5 | 4 | 1 |
 | HBDT-12 Quản trị hệ thống | 4 | 3 | 1 |
 | **Tổng chức năng** | **65** | **57** | **7** |
-| Yêu cầu phi chức năng | 14 | — | — |
-| **Tổng cộng** | **79** | — | — |
+| Yêu cầu phi chức năng | 16 | - | - |
+| **Tổng cộng** | **81** | - | - |
 
 ---
 
@@ -3313,7 +3344,9 @@ Bảng sau tổng hợp các điểm cuối REST API chính của hệ thống.
 | Báo cáo & Phân tích | `/api/reports/*` | 6 |
 | Quản trị (gồm `/api/admin/report-templates/*`) | `/api/admin/*` | 13 |
 | Thông báo | `/api/notifications/*` | 4 |
-| **Tổng cộng** | | **~101** |
+| Cổng thanh toán SePay | `/api/sepay/*` (webhook, health) | 2 |
+| Giám sát & Tài liệu API | `/actuator/*`, `/swagger-ui.html`, `/v3/api-docs` | 4 |
+| **Tổng cộng** | | **~107** |
 
 > **Ghi chú (cập nhật theo nhánh `feature/AI_Service`):** `/api/ai/*` gồm `parse-order`, `drafts`, `drafts/{id}/reject`, `draft-bookkeeping`, `health`; `/api/accounting/*` gồm `books`, `books/review`, `books/tax-payments`, `template-reports`; `/api/admin/*` bổ sung 3 endpoint quản lý biểu mẫu báo cáo và phiên bản. AI Service (Python/FastAPI) có hợp đồng riêng, không tính vào bảng trên.
 
@@ -3321,10 +3354,10 @@ Bảng sau tổng hợp các điểm cuối REST API chính của hệ thống.
 
 | Tiền tố | Ý nghĩa | Ví dụ | Ghi chú |
 |---------|---------|-------|---------|
-| `HBDT-01` đến `HBDT-12` | Mã module yêu cầu chức năng | HBDT-05.3 = Quản lý hình ảnh sản phẩm | Mã `HBDT` chỉ là để tham khảo, dự án sẽ được phụ thuộc vào việc phân công nhiệm vụ trên [Jira](https://java-project-platform-for-household-business.atlassian.net/jira/software/projects/SCRUM/summary)|
-| `NFR-01` đến `NFR-14` | Mã yêu cầu phi chức năng | NFR-03 = Thời gian phản hồi | Tương tự như các mã `HBDT`, các yêu cầu phi chức năng cũng sẽ phụ thuộc vào việc phân công nhiệm vụ trên [Jira](https://java-project-platform-for-household-business.atlassian.net/jira/software/projects/SCRUM/summary)|
-| `P0` | Độ ưu tiên — Bắt buộc (bắt buộc) | — | — |
-| `P1` | Độ ưu tiên — Cao (nên có) | — | — |
+| `HBDT-01` đến `HBDT-12` | Mã module yêu cầu chức năng | HBDT-05.3 = Quản lý hình ảnh sản phẩm | Mã `HBDT` chỉ để tham khảo; phân công nhiệm vụ được quản lý trên [Jira (STH)](https://software-testing-hbdt.atlassian.net/jira/software/projects/STH/summary) |
+| `NFR-01` đến `NFR-16` | Mã yêu cầu phi chức năng | NFR-03 = Thời gian phản hồi | Theo dõi tiến độ trên [Jira (STH)](https://software-testing-hbdt.atlassian.net/jira/software/projects/STH/summary) |
+| `P0` | Độ ưu tiên: Bắt buộc | - | - |
+| `P1` | Độ ưu tiên: Cao (nên có) | - | - |
 
 ## 10.3. Quy ước về Priority trên Jira
 ### 10.3.1. Độ ưu tiên
@@ -3344,7 +3377,7 @@ Bảng sau tổng hợp các điểm cuối REST API chính của hệ thống.
 | `To Do` | Chưa bắt đầu | Công việc đã được tạo nhưng chưa có người thực hiện. | Khi thành viên bắt đầu làm sẽ chuyển sang `In Progress` |
 | `In Progress` | Đang thực hiện | Công việc đang được thành viên phát triển hoặc triển khai. | Có thể cập nhật tiến độ trong quá trình thực hiện |
 | `In Review` | Chờ xem xét | Công việc đã hoàn thành về mặt phát triển và đang chờ người phụ trách (Team Leader/Reviewer) kiểm tra hoặc review. | Nếu cần chỉnh sửa sẽ chuyển lại `In Progress` |
-| `Testing` | Đang kiểm thử | Công việc đã được review và đang được kiểm thử chức năng, tích hợp hoặc nghiệm thu. | Nếu phát hiện lỗi sẽ chuyển về `In Progress`; nếu đạt yêu cầu sẽ chuyển `Done` |
+| `In Test` | Đang kiểm thử | Công việc đã được review và đang được kiểm thử chức năng, tích hợp hoặc nghiệm thu. | Nếu phát hiện lỗi sẽ chuyển về `In Progress`; nếu đạt yêu cầu sẽ chuyển `Done` |
 | `Done` | Hoàn thành | Công việc đã được phát triển, kiểm thử và nghiệm thu thành công. | Không thực hiện chỉnh sửa thêm, trừ khi phát sinh yêu cầu hoặc lỗi mới |
 
 **WORKFLOW**
@@ -3378,3 +3411,4 @@ Bảng sau tổng hợp các điểm cuối REST API chính của hệ thống.
 | 1.2 | 15/09/2026 | Cập nhật §10.1 theo nhánh `feature/AI_Service`: chỉnh số endpoint `/api/ai/*`, `/api/accounting/*`, `/api/admin/*` và bổ sung nhóm `/api/revenue-ledger/*`; ghi chú trạng thái chưa triển khai của HBDT-09.2 (nhập bằng giọng nói) |
 | 1.3 | 03/11/2026 | Tích hợp Cổng thanh toán tự động SePay (VietQR động, Webhook, IPN), quản lý mã kích hoạt Bypass Key 20 ký tự, cập nhật endpoint thanh toán và đối soát tự động |
 | 1.4 | 04/11/2026 | Tối ưu hóa và hoàn thiện Cổng thanh toán SePay: chuẩn hóa cú pháp chuyển khoản onboarding, xác thực số tài khoản thụ hưởng, cơ chế phản hồi HTTP 200 chống retry lỗi và tối ưu hóa polling realtime không cache |
+| 1.5 | 26/12/2026 | Đồng bộ tài liệu theo repo Software Testing (`STH`): cập nhật tech stack thật (Next.js 16.2.11, React 19.2.4, Tailwind 4, Spring Boot 3.3.0, MySQL 8.0, Springdoc OpenAPI, Actuator), bổ sung NFR-15 (bảo mật đầu vào, CI/CD `permissions: contents: read`, Gitleaks, CodeQL) và NFR-16 (kiểm thử tự động & độ phủ), thêm `/api/sepay/*` và `/actuator/*`, sửa bảng §8.1/§9.1, cập nhật Jira `STH` & trạng thái `In Test` |
