@@ -26,6 +26,17 @@
       "assignee": null,
       "reporter": "Nguyễn Lê Huy Tâm",
       "status": "Done"
+    },
+    {
+      "key": "STH-7",
+      "code": "EPIC 2",
+      "summary": "EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1",
+      "type": "Epic",
+      "priority": "Highest",
+      "dueDate": "2026-12-25",
+      "assignee": null,
+      "reporter": "Nguyễn Lê Huy Tâm",
+      "status": "In Progress"
     }
   ],
   "sprints": [
@@ -49,7 +60,18 @@
       "state": "future",
       "startDate": "2026-12-19",
       "endDate": "2026-12-25",
-      "issues": []
+      "issues": [
+        "STH-8",
+        "STH-9",
+        "STH-10",
+        "STH-11",
+        "STH-12",
+        "STH-13",
+        "STH-14",
+        "STH-15",
+        "STH-16",
+        "STH-17"
+      ]
     }
   ],
   "issues": [
@@ -121,6 +143,146 @@
       "epicKey": "STH-5",
       "sprint": "STH Sprint 0",
       "assignee": "Nguyễn Lê Huy Tâm",
+      "reporter": "Nguyễn Lê Huy Tâm"
+    },
+    {
+      "key": "STH-8",
+      "summary": "Chuẩn hóa GitHub Issue/PR templates, milestones Sprint 0-8 và đồng bộ issues Sprint 0",
+      "type": "Task",
+      "storyPoints": 2,
+      "priority": "Highest",
+      "dueDate": "2026-12-25",
+      "status": "Done",
+      "epic": "EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1",
+      "epicKey": "STH-7",
+      "sprint": "SCRUM Sprint 1",
+      "assignee": null,
+      "reporter": "Nguyễn Lê Huy Tâm"
+    },
+    {
+      "key": "STH-9",
+      "summary": "Nâng cấp CI/CD (JaCoCo, test:coverage, AI test_api.py, Docker build, Gitleaks) và quyền tối thiểu",
+      "type": "Task",
+      "storyPoints": 3,
+      "priority": "Highest",
+      "dueDate": "2026-12-25",
+      "status": "Done",
+      "epic": "EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1",
+      "epicKey": "STH-7",
+      "sprint": "SCRUM Sprint 1",
+      "assignee": null,
+      "reporter": "Nguyễn Lê Huy Tâm"
+    },
+    {
+      "key": "STH-10",
+      "summary": "Sửa lỗi Dependabot pip và xử lý cảnh báo CodeQL (#5, #6, #7, #8, #9, #11)",
+      "type": "Task",
+      "storyPoints": 3,
+      "priority": "Highest",
+      "dueDate": "2026-12-25",
+      "status": "Done",
+      "epic": "EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1",
+      "epicKey": "STH-7",
+      "sprint": "SCRUM Sprint 1",
+      "assignee": null,
+      "reporter": "Nguyễn Lê Huy Tâm"
+    },
+    {
+      "key": "STH-11",
+      "summary": "Rà soát và cập nhật tài liệu SRS lên v1.5 cùng các file docs/ bị lệch link",
+      "type": "Task",
+      "storyPoints": 3,
+      "priority": "Highest",
+      "dueDate": "2026-12-25",
+      "status": "In Review",
+      "epic": "EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1",
+      "epicKey": "STH-7",
+      "sprint": "SCRUM Sprint 1",
+      "assignee": null,
+      "reporter": "Nguyễn Lê Huy Tâm"
+    },
+    {
+      "key": "STH-12",
+      "summary": "Thiết lập cấu hình và biến môi trường trên Postman",
+      "type": "Task",
+      "storyPoints": 2,
+      "priority": "High",
+      "dueDate": "2026-12-25",
+      "status": "To Do",
+      "epic": "EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1",
+      "epicKey": "STH-7",
+      "sprint": "SCRUM Sprint 1",
+      "assignee": null,
+      "reporter": "Nguyễn Lê Huy Tâm"
+    },
+    {
+      "key": "STH-13",
+      "summary": "Kiểm tra và chạy thử API collection trên Postman",
+      "type": "Task",
+      "storyPoints": 3,
+      "priority": "High",
+      "dueDate": "2026-12-25",
+      "status": "To Do",
+      "epic": "EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1",
+      "epicKey": "STH-7",
+      "sprint": "SCRUM Sprint 1",
+      "assignee": null,
+      "reporter": "Nguyễn Lê Huy Tâm"
+    },
+    {
+      "key": "STH-14",
+      "summary": "Cài đặt và tích hợp SonarQube vào dự án",
+      "type": "Task",
+      "storyPoints": 3,
+      "priority": "High",
+      "dueDate": "2026-12-25",
+      "status": "To Do",
+      "epic": "EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1",
+      "epicKey": "STH-7",
+      "sprint": "SCRUM Sprint 1",
+      "assignee": null,
+      "reporter": "Nguyễn Lê Huy Tâm"
+    },
+    {
+      "key": "STH-15",
+      "summary": "Deploy dự án lên môi trường kiểm thử/demo chung",
+      "type": "Task",
+      "storyPoints": 5,
+      "priority": "High",
+      "dueDate": "2026-12-25",
+      "status": "To Do",
+      "epic": "EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1",
+      "epicKey": "STH-7",
+      "sprint": "SCRUM Sprint 1",
+      "assignee": null,
+      "reporter": "Nguyễn Lê Huy Tâm"
+    },
+    {
+      "key": "STH-16",
+      "summary": "Lên Test Plan tuần 1, phân vai trò test và thiết kế bộ Test Case / Unit Test",
+      "type": "Task",
+      "storyPoints": 3,
+      "priority": "High",
+      "dueDate": "2026-12-25",
+      "status": "To Do",
+      "epic": "EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1",
+      "epicKey": "STH-7",
+      "sprint": "SCRUM Sprint 1",
+      "assignee": null,
+      "reporter": "Nguyễn Lê Huy Tâm"
+    },
+    {
+      "key": "STH-17",
+      "summary": "Viết report tổng kết tuần 1 (Sprint 0 + Sprint 1) và họp weekly summary",
+      "type": "Task",
+      "storyPoints": 1,
+      "priority": "Medium",
+      "dueDate": "2026-12-25",
+      "status": "To Do",
+      "epic": "EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1",
+      "epicKey": "STH-7",
+      "sprint": "SCRUM Sprint 1",
+      "assignee": null,
       "reporter": "Nguyễn Lê Huy Tâm"
     }
   ]

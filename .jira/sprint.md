@@ -18,4 +18,15 @@
 
 ## Sprint 1 (`SCRUM Sprint 1` - ID: 1, Future, 2026-12-19 -> 2026-12-25)
 
-Chưa có issue nào được gán vào Sprint 1.
+| Key | Loại | Tiêu đề | Story Points | Priority | Due Date | Epic | Assignee | Reporter | Trạng thái |
+|---|---|---|---:|---|---|---|---|---|---|
+| `STH-8` | Task | Chuẩn hóa GitHub Issue/PR templates, milestones Sprint 0-8 và đồng bộ issues Sprint 0 | 2 | Highest | 2026-12-25 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | Unassigned | Nguyễn Lê Huy Tâm | Done |
+| `STH-9` | Task | Nâng cấp CI/CD (JaCoCo, test:coverage, AI test_api.py, Docker build, Gitleaks) và quyền tối thiểu | 3 | Highest | 2026-12-25 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | Unassigned | Nguyễn Lê Huy Tâm | Done |
+| `STH-10` | Task | Sửa lỗi Dependabot pip và xử lý cảnh báo CodeQL (#5, #6, #7, #8, #9, #11) | 3 | Highest | 2026-12-25 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | Unassigned | Nguyễn Lê Huy Tâm | Done |
+| `STH-11` | Task | Rà soát và cập nhật tài liệu SRS lên v1.5 cùng các file docs/ bị lệch link | 3 | Highest | 2026-12-25 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | Unassigned | Nguyễn Lê Huy Tâm | In Review |
+| `STH-12` | Task | Thiết lập cấu hình và biến môi trường trên Postman | 2 | High | 2026-12-25 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | Unassigned | Nguyễn Lê Huy Tâm | To Do |
+| `STH-13` | Task | Kiểm tra và chạy thử API collection trên Postman | 3 | High | 2026-12-25 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | Unassigned | Nguyễn Lê Huy Tâm | To Do |
+| `STH-14` | Task | Cài đặt và tích hợp SonarQube vào dự án | 3 | High | 2026-12-25 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | Unassigned | Nguyễn Lê Huy Tâm | To Do |
+| `STH-15` | Task | Deploy dự án lên môi trường kiểm thử/demo chung | 5 | High | 2026-12-25 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | Unassigned | Nguyễn Lê Huy Tâm | To Do |
+| `STH-16` | Task | Lên Test Plan tuần 1, phân vai trò test và thiết kế bộ Test Case / Unit Test | 3 | High | 2026-12-25 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | Unassigned | Nguyễn Lê Huy Tâm | To Do |
+| `STH-17` | Task | Viết report tổng kết tuần 1 (Sprint 0 + Sprint 1) và họp weekly summary | 1 | Medium | 2026-12-25 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | Unassigned | Nguyễn Lê Huy Tâm | To Do |
