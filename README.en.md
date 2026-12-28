@@ -4,14 +4,14 @@
   <br><br>
   <p><em>
     <b>Topic:</b> Digital Transformation Platform for Individual Household Businesses & Micro-Merchants <br>
-    <b>Course:</b> Java Programming & Full-Stack Software Engineering
+    <b>Course:</b> Software Testing (inherited from Java Programming & Full-Stack Software Engineering)
   </em></p>
   <p>
-    <a href="https://github.com/Sleepy2608/Platform-to-support-digital-transformation-for-household-businesses/actions/workflows/ci.yml">
-      <img src="https://github.com/Sleepy2608/Platform-to-support-digital-transformation-for-household-businesses/actions/workflows/ci.yml/badge.svg" alt="CI Pipeline" />
+    <a href="https://github.com/Sleepy2608/software-testing/actions/workflows/ci.yml">
+      <img src="https://github.com/Sleepy2608/software-testing/actions/workflows/ci.yml/badge.svg" alt="CI Pipeline" />
     </a>
-    <a href="https://github.com/Sleepy2608/Platform-to-support-digital-transformation-for-household-businesses/releases">
-      <img src="https://img.shields.io/github/v/release/Sleepy2608/Platform-to-support-digital-transformation-for-household-businesses?color=blue&label=release" alt="GitHub Release" />
+    <a href="https://github.com/Sleepy2608/software-testing/releases">
+      <img src="https://img.shields.io/github/v/release/Sleepy2608/software-testing?color=blue&label=release" alt="GitHub Release" />
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" />
@@ -32,6 +32,26 @@
     <a href="README.md">🇻🇳 Tiếng Việt</a> &nbsp;|&nbsp; <b>🇬🇧 English</b>
   </p>
 </div>
+
+---
+
+## Software Testing Course
+
+This repository is cloned from the original project [Platform-to-support-digital-transformation-for-household-businesses](https://github.com/Sleepy2608/Platform-to-support-digital-transformation-for-household-businesses) for the **Software Testing** course.
+
+- **Tracking:** [Jira STH](https://software-testing-hbdt.atlassian.net/jira/software/projects/STH/summary) and [GitHub Issues](https://github.com/Sleepy2608/software-testing/issues) (`Sprint 0` through `Sprint 8` milestones).
+- **Key Docs:** [SRS v1.5](docs/software-requirement-specification/software-requirement-specification.md), [System Test Cases](docs/testing-documents/test-cases.md), [Postman & OpenAPI](docs/api/README.md).
+- **Quality & CI Tooling:** GitHub Actions (JaCoCo, `npm run test:coverage`, AI `coverage` + `test_api.py`, Docker Compose build, Gitleaks), CodeQL SAST (`permissions: contents: read`), Postman, and SonarQube (planned in Sprint 1).
+
+### Software Testing Team
+
+| # | Name | Student ID | GitHub | Email |
+| :-: | :--- | :-: | :--- | :--- |
+| 1 | **Nguyen Le Huy Tam** (Leader) | `056206011188` | [@Sleepy2608](https://github.com/Sleepy2608) | huytamnguyenle2608@gmail.com |
+| 2 | **Nguyen Ngoc Gia Bao** | `079206008279` | [@Baon5824](https://github.com/Baon5824) | baon5824@gmail.com |
+| 3 | **Vo Duy Hung** | `075206008335` | [@dhun10](https://github.com/dhun10) | voduyhung090906.ptr@gmail.com |
+| 4 | **Phan Viet Vy** | `067206006378` | [@VietVyIT](https://github.com/VietVyIT) | vietvyphan1072006@gmail.com |
+| 5 | **Huynh Dinh Chan** | `077206002307` | [@Chan-2006](https://github.com/Chan-2006) | dinhchan2006@gmail.com |
 
 ---
 
@@ -203,9 +223,9 @@ All ledgers support live on-screen review, export to Excel/CSV with **UTF-8 BOM 
 
 ---
 
-## Development Team & Contributions
+## Original Development Team (Java Programming Course)
 
-This project was engineered collaboratively by the following members:
+The original codebase was built collaboratively by the following members:
 
 | # | Name | Student ID | Core Project Role |
 | :-: | :--- | :-: | :--- |
@@ -222,9 +242,9 @@ This project was engineered collaboratively by the following members:
 
 ## Project Deployment Status
 
-* **Status:** 100% Completed
-* **Quality Assurance:** Verified with GitHub Actions automated CI/CD pipeline.
-* **Sprint Tracking:** Managed via Jira Agile Scrum and GitHub Milestone Issues.
+* **Software Testing Status:** Sprint 1 in progress (Sprint 0 completed: 5/5 tasks).
+* **Quality Assurance:** GitHub Actions CI/CD (JaCoCo, `npm run test:coverage`, AI `coverage`, Docker Compose build, Gitleaks) and CodeQL SAST.
+* **Sprint Tracking:** Managed via [Jira STH](https://software-testing-hbdt.atlassian.net/jira/software/projects/STH/summary) and GitHub Milestone Issues (`Sprint 0` to `Sprint 8`).
 
 ---
 
@@ -240,8 +260,8 @@ This project was engineered collaboratively by the following members:
 ### Option A: Run with Docker Compose (Recommended)
 Clone the repository and launch all 4 services with a single command:
 ```bash
-git clone https://github.com/Sleepy2608/Platform-to-support-digital-transformation-for-household-businesses.git
-cd Platform-to-support-digital-transformation-for-household-businesses
+git clone https://github.com/Sleepy2608/software-testing.git
+cd software-testing
 docker compose up -d
 ```
 Access the application:

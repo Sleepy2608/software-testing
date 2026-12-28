@@ -8,7 +8,7 @@
 
 ## Supported Versions
 
-Dự án chỉ cung cấp các bản vá bảo mật và hỗ trợ kỹ thuật cho các phiên bản đang được duy trì tích cực trên các nhánh chính thức (`main` và `develop`):
+Dự án chỉ cung cấp các bản vá bảo mật và hỗ trợ kỹ thuật cho các phiên bản đang được duy trì tích cực trên nhánh chính thức (`main`):
 
 | Phân hệ / Nền tảng | Phiên bản khuyến nghị | Trạng thái bảo mật |
 | :--- | :---: | :---: |
@@ -29,7 +29,7 @@ Nếu bạn phát hiện một vấn đề hoặc lỗ hổng bảo mật trong 
 Bạn có thể gửi báo cáo bảo mật qua một trong hai hình thức bảo mật sau:
 
 1. **GitHub Private Vulnerability Reporting (Khuyến nghị):**
-   * Truy cập tab [Security > Advisories](https://github.com/Sleepy2608/Platform-to-support-digital-transformation-for-household-businesses/security/advisories) của kho mã nguồn.
+   * Truy cập tab [Security > Advisories](https://github.com/Sleepy2608/software-testing/security/advisories) của kho mã nguồn.
    * Chọn **Report a vulnerability** để mở kênh trao đổi riêng tư trực tiếp với nhóm phát triển.
 
 2. **Email trực tiếp tới Ban Điều phối (Team Leader):**
@@ -85,6 +85,10 @@ Hệ thống HBDT Platform được thiết kế với các tầng bảo vệ k�
 
 6. **Toàn vẹn Sổ sách Kế toán:**
    * Dữ liệu sổ chi tiết doanh thu, chi phí và nghĩa vụ thuế tuân thủ **Thông tư 88/2021/TT-BTC** với lịch sử ghi vết kiểm toán (Audit Trail) để đảm bảo tính minh bạch và chống giả mạo số liệu.
+
+7. **Kiểm tra Bảo mật Tĩnh và Bí mật trên CI/CD:**
+   * GitHub Actions áp dụng quyền tối thiểu `permissions: contents: read`, quét secret bằng Gitleaks và quét mã nguồn tĩnh bằng CodeQL (Java/Kotlin, JavaScript/TypeScript, Python, GitHub Actions).
+   * Dữ liệu đầu vào quan trọng được làm sạch (`SeedService` kiểm tra allow-list từ `DatabaseMetaData`, `heuristic_parser.py` dùng `re.escape` và regex tuyến tính, `safeImagePreview` lọc scheme URL ảnh sản phẩm).
 
 ---
 

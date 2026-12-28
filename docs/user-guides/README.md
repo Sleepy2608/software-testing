@@ -4,7 +4,7 @@
 |---|---|
 | **Dự án** | Nền tảng Hỗ trợ Chuyển đổi Số cho Hộ Kinh doanh (HBDT Platform) |
 | **Mã issue/ticket** | HBDT-98 |  
-| **Môn học** | Lập trình Java / Đồ án phát triển phần mềm |
+| **Môn học** | Kiểm thử phần mềm (Software Testing) - kế thừa mã nguồn đồ án Lập trình Java |
 | **Tài liệu** | Tổng quan Thư mục Hướng dẫn Sử dụng Hệ thống (User Manual Guides) |
 | **Phiên bản** | 1.3 — 03/11/2026 |
 
