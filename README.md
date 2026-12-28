@@ -10,9 +10,7 @@
     <a href="https://github.com/Sleepy2608/software-testing/actions/workflows/ci.yml">
       <img src="https://github.com/Sleepy2608/software-testing/actions/workflows/ci.yml/badge.svg" alt="CI Pipeline" />
     </a>
-    <a href="https://github.com/Sleepy2608/software-testing/releases">
-      <img src="https://img.shields.io/github/v/release/Sleepy2608/software-testing?color=blue&label=release" alt="GitHub Release" />
-    </a>
+    <img src="https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel&logoColor=white" alt="Deployed on Vercel" />
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" />
     </a>
