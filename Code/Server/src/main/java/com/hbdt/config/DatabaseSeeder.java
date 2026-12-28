@@ -32,6 +32,15 @@ public class DatabaseSeeder implements CommandLineRunner {
     @Value("${app.seed.demo-users-enabled:false}")
     private boolean demoUsersEnabled;
 
+    @Value("${app.seed.admin-username:admin}")
+    private String adminUsername;
+
+    @Value("${app.seed.admin-password:admin}")
+    private String adminPassword;
+
+    @Value("${app.seed.admin-email:admin@hbdt.com}")
+    private String adminEmail;
+
     public DatabaseSeeder(UserRepository userRepository, RoleRepository roleRepository, PasswordEncoder passwordEncoder, JdbcTemplate jdbcTemplate) {
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
@@ -154,29 +163,40 @@ public class DatabaseSeeder implements CommandLineRunner {
         Role adminRole = roleRepository.findFirstByName(RoleType.ADMIN)
                 .orElse(null);
         if (adminRole == null) {
-            // Vai trò ADMIN chưa được seed – bỏ qua, seedRoles() sẽ tạo
             return;
         }
 
-        userRepository.findByUsername("admin").ifPresentOrElse(existing -> {
-            // Nếu tài khoản tồn tại nhưng chưa phải ADMIN, nâng cấp
+        String targetUsername = (adminUsername == null || adminUsername.isBlank()) ? "admin" : adminUsername.trim();
+        String targetPassword = (adminPassword == null || adminPassword.isBlank()) ? "admin" : adminPassword;
+        String targetEmail = (adminEmail == null || adminEmail.isBlank()) ? "admin@hbdt.com" : adminEmail.trim();
+
+        userRepository.findByUsername(targetUsername).ifPresentOrElse(existing -> {
+            boolean changed = false;
             if (existing.getRole() == null || existing.getRole().getName() != RoleType.ADMIN) {
                 existing.setRole(adminRole);
+                changed = true;
+                logger.info("Upgraded '{}' account to ADMIN", targetUsername);
+            }
+            if (!"admin".equals(targetPassword) && !passwordEncoder.matches(targetPassword, existing.getPassword())) {
+                existing.setPassword(passwordEncoder.encode(targetPassword));
+                changed = true;
+                logger.info("Synced password for configured ADMIN account '{}'", targetUsername);
+            }
+            if (changed) {
                 userRepository.save(existing);
-                logger.info("Upgraded 'admin' account to ADMIN");
             }
         }, () -> {
             User admin = User.builder()
-                    .username("admin")
-                    .password(passwordEncoder.encode("admin"))
-                    .email("admin@hbdt.com")
+                    .username(targetUsername)
+                    .password(passwordEncoder.encode(targetPassword))
+                    .email(targetEmail)
                     .fullName("Administrator")
                     .phone("0000000000")
                     .status(UserStatus.ACTIVE)
                     .role(adminRole)
                     .build();
             userRepository.save(admin);
-            logger.info("Seeded ADMIN account: admin / admin");
+            logger.info("Seeded ADMIN account '{}'", targetUsername);
         });
     }
 
