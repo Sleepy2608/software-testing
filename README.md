@@ -4,14 +4,14 @@
   <br><br>
   <p><em>
     <b>Đề tài:</b> Nền tảng hỗ trợ chuyển đổi số cho hộ kinh doanh <br>
-    <b>Môn học:</b> Lập trình Java
+    <b>Môn học:</b> Kiểm thử phần mềm (Software Testing) - kế thừa mã nguồn từ đồ án Lập trình Java
   </em></p>
   <p>
-    <a href="https://github.com/Sleepy2608/Platform-to-support-digital-transformation-for-household-businesses/actions/workflows/ci.yml">
-      <img src="https://github.com/Sleepy2608/Platform-to-support-digital-transformation-for-household-businesses/actions/workflows/ci.yml/badge.svg" alt="CI Pipeline" />
+    <a href="https://github.com/Sleepy2608/software-testing/actions/workflows/ci.yml">
+      <img src="https://github.com/Sleepy2608/software-testing/actions/workflows/ci.yml/badge.svg" alt="CI Pipeline" />
     </a>
-    <a href="https://github.com/Sleepy2608/Platform-to-support-digital-transformation-for-household-businesses/releases">
-      <img src="https://img.shields.io/github/v/release/Sleepy2608/Platform-to-support-digital-transformation-for-household-businesses?color=blue&label=release" alt="GitHub Release" />
+    <a href="https://github.com/Sleepy2608/software-testing/releases">
+      <img src="https://img.shields.io/github/v/release/Sleepy2608/software-testing?color=blue&label=release" alt="GitHub Release" />
     </a>
     <a href="LICENSE">
       <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" />
@@ -29,6 +29,26 @@
     <b>🇻🇳 Tiếng Việt</b> &nbsp;|&nbsp; <a href="README.en.md">🇬🇧 English</a>
   </p>
 </div>
+
+---
+
+## Môn Kiểm Thử Phần Mềm (Software Testing)
+
+Repository này được clone từ đồ án gốc [Platform-to-support-digital-transformation-for-household-businesses](https://github.com/Sleepy2608/Platform-to-support-digital-transformation-for-household-businesses) để thực hiện kiểm thử toàn diện cho môn **Software Testing**.
+
+- **Quản lý công việc:** [Jira STH](https://software-testing-hbdt.atlassian.net/jira/software/projects/STH/summary) và [GitHub Issues](https://github.com/Sleepy2608/software-testing/issues) (theo milestone `Sprint 0` đến `Sprint 8`).
+- **Tài liệu trọng tâm:** [SRS v1.5](docs/software-requirement-specification/software-requirement-specification.md), [Bộ Test Cases](docs/testing-documents/test-cases.md), [Postman & OpenAPI](docs/api/README.md).
+- **Công cụ CI/CD & kiểm thử:** GitHub Actions (JaCoCo, `npm run test:coverage`, AI `coverage` + `test_api.py`, Docker Compose build, Gitleaks), CodeQL SAST (`permissions: contents: read`), Postman và SonarQube (kế hoạch Sprint 1).
+
+### Thành viên nhóm môn Software Testing
+
+| STT | Họ và Tên | MSSV | GitHub | Email |
+| :---: | :--- | :---: | :--- | :--- |
+| 1 | **Nguyễn Lê Huy Tâm** (Leader) | `056206011188` | [@Sleepy2608](https://github.com/Sleepy2608) | huytamnguyenle2608@gmail.com |
+| 2 | **Nguyễn Ngọc Gia Bảo** | `079206008279` | [@Baon5824](https://github.com/Baon5824) | baon5824@gmail.com |
+| 3 | **Võ Duy Hưng** | `075206008335` | [@dhun10](https://github.com/dhun10) | voduyhung090906.ptr@gmail.com |
+| 4 | **Phan Viết Vỹ** | `067206006378` | [@VietVyIT](https://github.com/VietVyIT) | vietvyphan1072006@gmail.com |
+| 5 | **Huỳnh Đình Chấn** | `077206002307` | [@Chan-2006](https://github.com/Chan-2006) | dinhchan2006@gmail.com |
 
 ---
 
@@ -148,6 +168,8 @@ Hệ thống cung cấp các gói dịch vụ linh hoạt phù hợp với từn
 
 ## Danh sách thành viên nhóm (Member)
 
+### Nhóm phát triển gốc (Đồ án Lập trình Java)
+
 | STT | Họ và Tên | MSSV | Vai trò |
 | :---: | :--- | :---: | :---: |
 | 1 | [Nguyễn Lê Huy Tâm](https://github.com/Sleepy2608) | 056206011188 | Project Leader |
@@ -157,19 +179,18 @@ Hệ thống cung cấp các gói dịch vụ linh hoạt phù hợp với từn
 | 5 | [Trần Hồng Sơn](https://github.com/trnhongson) | 060206012202 | Feature Developer |
 | 6 | [Huỳnh Đình Chấn](https://github.com/Chan-2006) | 077206002307 | Tester & Feature Developer |
 
-> *Ghi chú:* Tất cả các thành viên đều tham gia phát triển mã nguồn Backend bằng Java.<br>
-> Chi tiết phân công nhiệm vụ và đóng góp cụ thể của từng thành viên xem tại [`docs/final-report/phan-cong-nhiem-vu-nhom.md`](docs/final-report/phan-cong-nhiem-vu-nhom.md).
+> *Ghi chú:* Bảng trên ghi công nhóm tác giả đồ án Lập trình Java gốc.<br>
+> Chi tiết phân công gốc xem tại [`docs/final-report/phan-cong-nhiem-vu-nhom.md`](docs/final-report/phan-cong-nhiem-vu-nhom.md).
 
 ---
 
 ## Tiến độ triển khai dự án (Project Deployment Progress)
 
-*Tiến độ: Đã hoàn thành*
+*Tiến độ môn Software Testing: Đang triển khai Sprint 1 (Sprint 0 đã hoàn thành 5/5 task).*
 
-> Nhiệm vụ được giao sẽ được dựa vào nhiệm vụ được giao trên [Issue](https://github.com/Sleepy2608/Platform-to-support-digital-transformation-for-household-businesses/issues) trên Github và cập nhật tiến độ ở [Jira](https://java-project-platform-for-household-business.atlassian.net/jira/software/projects/SCRUM/summary).<br>
-> Các issue trên Github sẽ được cập nhật theo tiến độ của Jira và sẽ được test trước khi merge vào nhánh Main.<br>
-> Mức độ hoàn thành dự án: 100%<br>
-> Ngày cập nhật lần cuối: 04/11/2026.
+> Nhiệm vụ được giao dựa trên [Issues](https://github.com/Sleepy2608/software-testing/issues) trên GitHub và cập nhật tiến độ ở [Jira STH](https://software-testing-hbdt.atlassian.net/jira/software/projects/STH/summary).<br>
+> Các issue trên GitHub tuân thủ quy chuẩn trong `.agents/jira-edit/jira_edit_agents.md` (Milestone `Sprint 0` đến `Sprint 8`, Work Type, không gắn label sprint hay priority).<br>
+> Ngày cập nhật lần cuối: 28/12/2026.
 
 ---
 
@@ -245,7 +266,7 @@ JDBC URL có `createDatabaseIfNotExist=true` nên database được tạo nếu 
 ## Cấu trúc thư mục (Project Structure)
 
 ```
-Platform-to-support-digital-transformation-for-household-businesses/
+software-testing/
 ├── README.md                                     # Tổng quan dự án
 ├── docker-compose.yml                            # Triển khai Docker toàn hệ thống
 ├── Code/
@@ -347,7 +368,7 @@ Tài liệu kỹ thuật mô tả kiến trúc hiện thực, tổ chức mã ng
 ### 2. Clone source code
 
 ```
-git clone https://github.com/Sleepy2608/Platform-to-support-digital-transformation-for-household-businesses.git
+git clone https://github.com/Sleepy2608/software-testing.git
 ```
 
 ### 3. Cấu hình `.env` cho server

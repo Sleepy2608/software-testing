@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Software Testing CI/CD & Coverage**: Added JaCoCo backend coverage artifacts, frontend `npm run test:coverage` and advisory `npm audit`, AI service `Code/AI/tests/test_api.py` and `coverage` reporting, Docker Compose build validation, and Gitleaks secret scanning in `.github/workflows/ci.yml`.
+- **GitHub Project Workflow**: Added milestones `Sprint 0` through `Sprint 8`, synced Jira `STH` Sprint 0 & Sprint 1 tasks, and updated issue/PR templates for `Sleepy2608/software-testing`.
+
+### Changed
+- **Documentation & SRS v1.5**: Updated `docs/software-requirement-specification/software-requirement-specification.md` to v1.5 (real tech stack, `NFR-15`, `NFR-16`, `/api/sepay/*`, `/actuator/*`, Jira `STH` and `In Test` workflow), renamed `docs/requirements/topic-requirements.txt` to `.md` to prevent Dependabot `pip` mis-scans, and synced community standards (`CONTRIBUTING.md`, `SECURITY.md`, `README.md`, `README.en.md`).
+- **Deployment & CORS**: Updated frontend API URL usage for `NEXT_PUBLIC_API_URL`, enabled Spring Security CORS, and configured seeded admin credentials via environment variables.
+
+### Security
+- Added least-privilege `permissions: contents: read` to `.github/workflows/ci.yml` and enabled CodeQL SAST.
+- Hardened `Code/AI/src/services/heuristic_parser.py` (`re.escape` and linear-time conjunction splitting), `Code/Server/src/main/java/com/hbdt/seed/service/SeedService.java` (canonical table lookup from `DatabaseMetaData`), and product image preview URL sanitization in `Code/Client/src/frontend/app/owner/products/page.tsx`.
+
 ### Planned
 - Offline-first IndexedDB local sync for POS terminal during internet downtime.
 - Multi-currency checkout adapter for cross-border e-commerce expansion.
