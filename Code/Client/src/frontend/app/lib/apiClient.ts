@@ -3,7 +3,7 @@
  * Centralized HTTP client with automatic JWT refresh token handling and multi-tab auth synchronization.
  */
 
-const BASE_URL = 'http://localhost:8080';
+const BASE_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080').replace(/\/+$/, '');
 
 const AUTH_STORAGE_KEYS = [
   'accessToken', 'refreshToken', 'userId', 'username',

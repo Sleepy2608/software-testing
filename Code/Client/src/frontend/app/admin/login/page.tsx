@@ -8,6 +8,8 @@ import ScrollReveal from '../../components/ScrollReveal';
 import { saveAuthData } from '../../lib/apiClient';
 import { getLoginRedirectPath, type AppRole } from '../../lib/roles';
 
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080').replace(/\/+$/, '');
+
 export default function AdminLoginPage() {
   const router = useRouter();
   const [username, setUsername] = useState('');
@@ -27,7 +29,7 @@ export default function AdminLoginPage() {
 
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:8080/api/auth/login', {
+      const response = await fetch(`${API_BASE}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),

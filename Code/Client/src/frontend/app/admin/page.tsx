@@ -7,6 +7,8 @@ import ScrollReveal from '../components/ScrollReveal';
 import { getAuthItem } from '../lib/apiClient';
 import { isAdmin, type AppRole } from '../lib/roles';
 
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080').replace(/\/+$/, '');
+
 export default function AdminDashboard() {
   const [managerCount, setManagerCount] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
@@ -26,7 +28,7 @@ export default function AdminDashboard() {
     const fetchManagers = async () => {
       const token = sessionStorage.getItem('accessToken');
       try {
-        const response = await fetch('http://localhost:8080/api/admin/accounts', {
+        const response = await fetch(`${API_BASE}/api/admin/accounts`, {
           headers: {
             'Authorization': `Bearer ${token}`
           }

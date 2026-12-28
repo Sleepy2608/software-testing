@@ -7,6 +7,8 @@ import { Store, ArrowLeft, ShieldCheck, AlertCircle, CheckCircle2, RefreshCw } f
 import ScrollReveal from '../components/ScrollReveal';
 import { saveAuthData } from '../lib/apiClient';
 
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080').replace(/\/+$/, '');
+
 function VerifyEmailContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -60,7 +62,7 @@ function VerifyEmailContent() {
 
     setLoading(true);
     try {
-      const res = await fetch('http://localhost:8080/api/auth/verify-otp', {
+      const res = await fetch(`${API_BASE}/api/auth/verify-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, otp: otpCode }),

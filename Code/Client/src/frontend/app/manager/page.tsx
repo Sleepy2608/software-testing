@@ -6,6 +6,8 @@ import { Lock, LogOut, MessageSquare, Search, Shield, Store, Unlock, Users } fro
 import { useRouter } from 'next/navigation';
 import { clearAuth, getAccessToken } from '../lib/apiClient';
 
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080').replace(/\/+$/, '');
+
 type UserStatus = 'ACTIVE' | 'INACTIVE' | 'PENDING_VERIFICATION' | 'LOCKED' | 'DEACTIVATED';
 
 interface BusinessOwner {
@@ -38,7 +40,7 @@ export default function ManagerDashboard() {
     setLoading(true);
     setError('');
     try {
-      const response = await fetch('http://localhost:8080/api/manager/business-owners', {
+      const response = await fetch(`${API_BASE}/api/manager/business-owners`, {
         headers: { Authorization: `Bearer ${getAccessToken()}` },
       });
       const result = await response.json();
@@ -71,7 +73,7 @@ export default function ManagerDashboard() {
     setUpdatingId(owner.id);
     setError('');
     try {
-      const response = await fetch(`http://localhost:8080/api/manager/business-owners/${owner.id}/status`, {
+      const response = await fetch(`${API_BASE}/api/manager/business-owners/${owner.id}/status`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getAccessToken()}` },
         body: JSON.stringify({ status }),

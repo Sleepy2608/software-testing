@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { CheckCircle, ShieldCheck, RefreshCw } from 'lucide-react';
 
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080').replace(/\/+$/, '');
+
 interface PublicPlan {
   id: number;
   planCode: string;
@@ -51,7 +53,7 @@ export default function PricingPlans() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('http://localhost:8080/api/public/subscription-plans')
+    fetch(`${API_BASE}/api/public/subscription-plans`)
       .then(async (response) => {
         if (!response.ok) throw new Error('Cannot load plans');
         const payload = await response.json();

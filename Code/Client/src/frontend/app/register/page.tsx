@@ -17,6 +17,8 @@ import {
   type ConsentState,
 } from '../lib/legal-content';
 
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080').replace(/\/+$/, '');
+
 type Step = 'form' | 'success';
 
 export default function RegisterPage() {
@@ -66,7 +68,7 @@ export default function RegisterPage() {
 
     setLoading(true);
     try {
-      const res = await fetch('http://localhost:8080/api/auth/register', {
+      const res = await fetch(`${API_BASE}/api/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -9,6 +9,8 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { getAccessToken } from '@/app/lib/apiClient';
 
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080').replace(/\/+$/, '');
+
 interface Feedback {
   id: number;
   submittedBy: number;
@@ -114,7 +116,7 @@ export default function AdminFeedbackPage() {
       if (searchQuery.trim()) params.set('search', searchQuery.trim());
       if (statusFilter !== 'ALL') params.set('status', statusFilter);
       if (typeFilter !== 'ALL') params.set('feedbackType', typeFilter);
-      const response = await fetch(`http://localhost:8080/api/feedback/admin/all?${params}`, {
+      const response = await fetch(`${API_BASE}/api/feedback/admin/all?${params}`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -156,8 +158,8 @@ export default function AdminFeedbackPage() {
     try {
       const headers = { 'Authorization': `Bearer ${token}` };
       const [detailResponse, historyResponse] = await Promise.all([
-        fetch(`http://localhost:8080/api/feedback/${fb.id}`, { headers }),
-        fetch(`http://localhost:8080/api/feedback/${fb.id}/history`, { headers }),
+        fetch(`${API_BASE}/api/feedback/${fb.id}`, { headers }),
+        fetch(`${API_BASE}/api/feedback/${fb.id}/history`, { headers }),
       ]);
       const detailData = await detailResponse.json();
       const historyData = await historyResponse.json();
@@ -187,7 +189,7 @@ export default function AdminFeedbackPage() {
     setActionLoading(true);
     const token = getAccessToken();
     try {
-      const response = await fetch(`http://localhost:8080/api/feedback/admin/${selectedFeedback.id}/status`, {
+      const response = await fetch(`${API_BASE}/api/feedback/admin/${selectedFeedback.id}/status`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -218,7 +220,7 @@ export default function AdminFeedbackPage() {
     setActionLoading(true);
     const token = getAccessToken();
     try {
-      const response = await fetch(`http://localhost:8080/api/feedback/admin/${selectedFeedback.id}/response`, {
+      const response = await fetch(`${API_BASE}/api/feedback/admin/${selectedFeedback.id}/response`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

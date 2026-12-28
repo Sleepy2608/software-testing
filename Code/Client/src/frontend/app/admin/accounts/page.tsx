@@ -7,6 +7,8 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080').replace(/\/+$/, '');
+
 interface AdminAccount {
   id: number;
   username: string;
@@ -55,7 +57,7 @@ export default function AdminAccountsPage() {
     setError('');
     const token = sessionStorage.getItem('accessToken');
     try {
-      const response = await fetch('http://localhost:8080/api/admin/accounts', {
+      const response = await fetch(`${API_BASE}/api/admin/accounts`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -139,7 +141,7 @@ export default function AdminAccountsPage() {
     setActionLoading(true);
     const token = sessionStorage.getItem('accessToken');
     try {
-      const response = await fetch('http://localhost:8080/api/admin/accounts', {
+      const response = await fetch(`${API_BASE}/api/admin/accounts`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -178,7 +180,7 @@ export default function AdminAccountsPage() {
     setActionLoading(true);
     const token = sessionStorage.getItem('accessToken');
     try {
-      const response = await fetch(`http://localhost:8080/api/admin/accounts/${selectedAccount.id}`, {
+      const response = await fetch(`${API_BASE}/api/admin/accounts/${selectedAccount.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -214,7 +216,7 @@ export default function AdminAccountsPage() {
     setActionLoading(true);
     const token = sessionStorage.getItem('accessToken');
     try {
-      const response = await fetch(`http://localhost:8080/api/admin/accounts/${selectedAccount.id}`, {
+      const response = await fetch(`${API_BASE}/api/admin/accounts/${selectedAccount.id}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`
