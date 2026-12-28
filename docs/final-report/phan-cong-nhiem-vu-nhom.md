@@ -1,13 +1,26 @@
 # Bảng Phân Công Nhiệm Vụ & Đóng Góp Thành Viên Nhóm
 
 > **Đề tài:** Nền tảng hỗ trợ chuyển đổi số cho hộ kinh doanh (Platform to Support Digital Transformation for Household Businesses)  
-> **Môn học:** Lập trình Java  
-> **Ngày cập nhật:** 29/11/2026 (Phiên bản v1.0.0 Production-Ready & Jira API Automation)  
-> **Theo dõi tiến độ trực tiếp:** [Jira Scrum Board HBDT](https://java-project-platform-for-household-business.atlassian.net/jira/software/projects/SCRUM/summary) *(Project Key: `HBDT`)*  
+> **Môn học:** Kiểm thử phần mềm (Software Testing) - kế thừa mã nguồn từ đồ án Lập trình Java  
+> **Ngày cập nhật:** 28/12/2026  
+> **Theo dõi tiến độ môn Software Testing:** [Jira STH](https://software-testing-hbdt.atlassian.net/jira/software/projects/STH/summary) *(Project Key: `STH`)*  
+> **Theo dõi đồ án Java gốc:** [Jira Scrum Board HBDT](https://java-project-platform-for-household-business.atlassian.net/jira/software/projects/SCRUM/summary) *(Project Key: `HBDT`)*  
 
 ---
 
-## 1. Danh Sách Thành Viên & Vai Trò Tổng Quan
+## 0. Thành Viên Nhóm Hiện Tại (Môn Kiểm Thử Phần Mềm - Software Testing)
+
+| STT | Họ và Tên | MSSV | GitHub | Email |
+| :---: | :--- | :---: | :---: | :--- |
+| 1 | **Nguyễn Lê Huy Tâm** (Leader) | `056206011188` | [@Sleepy2608](https://github.com/Sleepy2608) | huytamnguyenle2608@gmail.com |
+| 2 | **Nguyễn Ngọc Gia Bảo** | `079206008279` | [@Baon5824](https://github.com/Baon5824) | baon5824@gmail.com |
+| 3 | **Võ Duy Hưng** | `075206008335` | [@dhun10](https://github.com/dhun10) | voduyhung090906.ptr@gmail.com |
+| 4 | **Phan Viết Vỹ** | `067206006378` | [@VietVyIT](https://github.com/VietVyIT) | vietvyphan1072006@gmail.com |
+| 5 | **Huỳnh Đình Chấn** | `077206002307` | [@Chan-2006](https://github.com/Chan-2006) | dinhchan2006@gmail.com |
+
+---
+
+## 1. Danh Sách Thành Viên Gốc (Đồ Án Lập Trình Java)
 
 | STT | Họ và Tên | MSSV | Vai Trò Chính | GitHub |
 | :---: | :--- | :---: | :---: | :---: |

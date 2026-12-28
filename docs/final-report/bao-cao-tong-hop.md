@@ -7,8 +7,8 @@
 | **Tên dự án (EN)** | Platform to Support Digital Transformation for Household Businesses |
 | **Tên dự án (VN)** | Nền tảng hỗ trợ chuyển đổi số cho hộ kinh doanh |
 | **Viết tắt** | HBDT |
-| **Môn học** | Lập trình Java |
-| **Loại tài liệu** | Báo cáo tổng kết toàn bộ quá trình phát triển |
+| **Môn học** | Kiểm thử phần mềm (Software Testing) - kế thừa mã nguồn đồ án Lập trình Java |
+| **Loại tài liệu** | Báo cáo tổng kết gốc của giai đoạn phát triển (đồ án Lập trình Java) |
 | **Thời gian phát triển** | 22/07/2026 → 04/11/2026 |
 | **Tiến độ** | 14/14 Epic `Done` trên Jira — mức độ hoàn thành 100% |
 | **Ngày tổng hợp** | 29/11/2026 (Phiên bản v1.0.0 Production-Ready & Jira Automation) |

@@ -168,6 +168,8 @@ Hệ thống cung cấp các gói dịch vụ linh hoạt phù hợp với từn
 
 ## Danh sách thành viên nhóm (Member)
 
+> Thành viên nhóm hiện tại (môn **Software Testing**, 5 thành viên) được liệt kê ở mục [Thành viên nhóm môn Software Testing](#thành-viên-nhóm-môn-software-testing) phía trên.
+
 ### Nhóm phát triển gốc (Đồ án Lập trình Java)
 
 | STT | Họ và Tên | MSSV | Vai trò |
@@ -524,5 +526,5 @@ Backend tích hợp sẵn tài liệu tương tác chuẩn **OpenAPI 3.0** và *
 ---
 
 <p align="center">
-  <b>Đồ án môn Lập Trình Java ☕︎</b>
+  <b>Kiểm thử phần mềm (Software Testing) - kế thừa mã nguồn đồ án Lập trình Java</b>
 </p>
