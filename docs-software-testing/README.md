@@ -26,6 +26,6 @@ Thư mục này lưu riêng các tài liệu của môn **Software Testing** cho
 | Đường dẫn | Mục đích | Task liên quan |
 |---|---|---|
 | [`test-plan/test-plan.md`](test-plan/test-plan.md) | Kế hoạch kiểm thử, chiến lược, môi trường và phân công nhóm | `STH-16` |
-| [`reports/week-01-report.md`](reports/week-01-report.md) | Báo cáo tổng kết tuần 1 (Sprint 0 + Sprint 1) | `STH-17` |
+| [`weekly-reports/week-01-report.md`](weekly-reports/week-01-report.md) | Báo cáo tổng kết tuần 1 (Sprint 0 + Sprint 1) | `STH-17` |
 | [`api-testing/postman-guide.md`](api-testing/postman-guide.md) | Hướng dẫn cấu hình, chạy thử Postman và ghi nhận kết quả | `STH-12`, `STH-13` |
 | [`quality-and-security/codeql-and-ci-summary.md`](quality-and-security/codeql-and-ci-summary.md) | Tóm tắt nâng cấp CI/CD, xử lý CodeQL và kế hoạch SonarQube | `STH-9`, `STH-10`, `STH-14` |
