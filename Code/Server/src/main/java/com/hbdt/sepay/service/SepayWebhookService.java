@@ -17,6 +17,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -42,7 +44,7 @@ public class SepayWebhookService {
     private final SubscriptionPlanRepository subscriptionPlanRepository;
     private final CouponCheckoutService couponCheckoutService;
 
-    @Value("${sepay.secret-key:spsk_test_4hP4UGF9NSNY5Hjyt8mbVcT8P2wWEBNS}")
+    @Value("${sepay.secret-key:}")
     private String secretKey;
 
     @Value("${SEPAY_SECRET_KEY:}")
@@ -63,10 +65,13 @@ public class SepayWebhookService {
     private static final Pattern INVOICE_PATTERN = Pattern.compile("(?i)(INV-\\d{8}-[A-Za-z0-9]+)");
 
     /**
-     * Xác thực header Authorization từ SePay
+     * Xác thực header Authorization từ SePay (fail-closed khi thiếu secret hoặc header).
      */
     public boolean isValidAuthorization(String authHeader) {
-        return secretKey == null || secretKey.isBlank() || matchesAuthorization(authHeader, secretKey);
+        if (secretKey == null || secretKey.isBlank()) {
+            return false;
+        }
+        return matchesAuthorization(authHeader, secretKey);
     }
 
     private boolean matchesAuthorization(String authHeader, String expectedSecret) {
@@ -79,7 +84,10 @@ public class SepayWebhookService {
         } else if (token.regionMatches(true, 0, "Bearer ", 0, 7)) {
             token = token.substring(7).trim();
         }
-        return expectedSecret.trim().equals(token);
+        return MessageDigest.isEqual(
+                expectedSecret.trim().getBytes(StandardCharsets.UTF_8),
+                token.getBytes(StandardCharsets.UTF_8)
+        );
     }
 
     /**
@@ -90,7 +98,7 @@ public class SepayWebhookService {
             throw new BadRequestException("Payload webhook không được để trống");
         }
 
-        if (authHeader != null && !authHeader.isBlank() && !isValidAuthorization(authHeader)) {
+        if (!isValidAuthorization(authHeader)) {
             logger.warn("SePay webhook unauthorized request");
             throw new BadRequestException("Xác thực SePay API Key không hợp lệ");
         }

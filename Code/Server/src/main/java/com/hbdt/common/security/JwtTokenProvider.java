@@ -54,6 +54,7 @@ public class JwtTokenProvider {
         return Jwts.builder()
                 .subject(userPrincipal.getUsername())
                 .claim("roles", roles)
+                .claim("token_type", "access")
                 .issuedAt(now)
                 .expiration(expiryDate)
                 .signWith(jwtSecretKey)
@@ -86,6 +87,7 @@ public class JwtTokenProvider {
 
         return Jwts.builder()
                 .subject(username)
+                .claim("token_type", "access")
                 .issuedAt(now)
                 .expiration(expiryDate)
                 .signWith(jwtSecretKey)
@@ -102,6 +104,34 @@ public class JwtTokenProvider {
                 .parseSignedClaims(token)
                 .getPayload()
                 .getSubject();
+    }
+
+    public boolean isRefreshToken(String token) {
+        try {
+            String tokenType = Jwts.parser()
+                    .verifyWith(jwtSecretKey)
+                    .build()
+                    .parseSignedClaims(token)
+                    .getPayload()
+                    .get("token_type", String.class);
+            return "refresh".equals(tokenType);
+        } catch (JwtException | IllegalArgumentException ex) {
+            return false;
+        }
+    }
+
+    public boolean isAccessToken(String token) {
+        try {
+            String tokenType = Jwts.parser()
+                    .verifyWith(jwtSecretKey)
+                    .build()
+                    .parseSignedClaims(token)
+                    .getPayload()
+                    .get("token_type", String.class);
+            return !"refresh".equals(tokenType);
+        } catch (JwtException | IllegalArgumentException ex) {
+            return false;
+        }
     }
 
     /**

@@ -36,7 +36,7 @@ class SubscriptionPlanSeederTest {
 
     @Test
     void createsActiveDefaultPlansThenMapsFeaturesWhenTableIsEmpty() {
-        when(subscriptionPlanRepository.count()).thenReturn(0L);
+        when(subscriptionPlanRepository.existsByPlanCodeIgnoreCase(any())).thenReturn(false);
 
         seeder.seed();
 
@@ -57,8 +57,22 @@ class SubscriptionPlanSeederTest {
     }
 
     @Test
+    void createsOnlyMissingPlansWhenSomeAlreadyExist() {
+        when(subscriptionPlanRepository.existsByPlanCodeIgnoreCase("FREE")).thenReturn(false);
+        when(subscriptionPlanRepository.existsByPlanCodeIgnoreCase("STANDARD")).thenReturn(true);
+        when(subscriptionPlanRepository.existsByPlanCodeIgnoreCase("VIP")).thenReturn(true);
+
+        seeder.seed();
+
+        ArgumentCaptor<SubscriptionPlan> captor = ArgumentCaptor.forClass(SubscriptionPlan.class);
+        verify(subscriptionPlanRepository, times(1)).save(captor.capture());
+        assertThat(captor.getValue().getPlanCode()).isEqualTo("FREE");
+        verify(featureEntitlementSeeder).run();
+    }
+
+    @Test
     void keepsExistingPlansUntouched() {
-        when(subscriptionPlanRepository.count()).thenReturn(1L);
+        when(subscriptionPlanRepository.existsByPlanCodeIgnoreCase(any())).thenReturn(true);
 
         seeder.seed();
 

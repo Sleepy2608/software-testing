@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { apiClient, getAccessToken } from '../lib/apiClient';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080';
+import { API_BASE } from '@/app/lib/apiBase';
 const MAX_VISIBLE_NOTIFICATIONS = 30;
 
 export interface AppNotification {

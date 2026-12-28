@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { AlertCircle, Check, Download, FileSpreadsheet, Loader2, Upload, X } from 'lucide-react';
 import { getAccessToken } from '@/app/lib/apiClient';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080';
+import { API_BASE } from '@/app/lib/apiBase';
 
 interface ProductImportRowError {
   rowNumber: number;

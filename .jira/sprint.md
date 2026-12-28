@@ -16,7 +16,7 @@
 | `STH-4` | Task | Xác định các file tài liệu SRS và Testing có sẵn | 3 | Highest | 2026-12-18 | EPIC 1: Khởi tạo nhóm & Xác định đề tài kiểm thử | Nguyễn Lê Huy Tâm | Nguyễn Lê Huy Tâm | Done |
 | `STH-6` | Task | Tạo repo github và thêm các thành viên | 1 | Highest | 2026-12-12 | EPIC 1: Khởi tạo nhóm & Xác định đề tài kiểm thử | Nguyễn Lê Huy Tâm | Nguyễn Lê Huy Tâm | Done |
 
-## Sprint 1 (`SCRUM Sprint 1` - ID: 1, Future, 2026-12-19 -> 2026-12-25)
+## Sprint 1 (`SCRUM Sprint 1` - ID: 1, Active, 2026-12-19 -> 2026-12-25)
 
 | Key | Loại | Tiêu đề | Story Points | Priority | Due Date | Epic | Assignee | Reporter | Trạng thái |
 |---|---|---|---:|---|---|---|---|---|---|
@@ -30,3 +30,8 @@
 | `STH-15` | Task | Deploy dự án lên môi trường kiểm thử/demo chung | 5 | High | 2026-12-25 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | Unassigned | Nguyễn Lê Huy Tâm | To Do |
 | `STH-16` | Task | Lên Test Plan tuần 1, phân vai trò test và thiết kế bộ Test Case / Unit Test | 3 | High | 2026-12-25 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | Unassigned | Nguyễn Lê Huy Tâm | To Do |
 | `STH-17` | Task | Viết report tổng kết tuần 1 (Sprint 0 + Sprint 1) và họp weekly summary | 1 | Medium | 2026-12-25 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | Unassigned | Nguyễn Lê Huy Tâm | To Do |
+| `STH-21` | Bug | [BUG] Lỗi không cho chọn gói Free mặc định (#24) | 2 | Highest | 2026-12-28 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | Phan Viết Vỹ | Nguyễn Lê Huy Tâm | Done |
+| `STH-22` | Bug | [BUG] SePay webhook bỏ qua xác thực khi thiếu header Authorization và dùng default secret key | 2 | Highest | 2026-12-28 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | Nguyễn Lê Huy Tâm | Nguyễn Lê Huy Tâm | Done |
+| `STH-23` | Bug | [BUG] JWT Access Token và Refresh Token không tách biệt token_type khi xác thực | 2 | Highest | 2026-12-28 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | Nguyễn Lê Huy Tâm | Nguyễn Lê Huy Tâm | Done |
+| `STH-24` | Bug | [BUG] CORS wildcard, Actuator lộ chi tiết/env và Swagger UI trỏ localhost trên bản deploy | 2 | High | 2026-12-28 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | Nguyễn Lê Huy Tâm | Nguyễn Lê Huy Tâm | Done |
+| `STH-25` | Bug | [BUG] Frontend thiếu chuẩn hóa dấu / cuối NEXT_PUBLIC_API_URL và treo hàng đợi refresh token | 2 | High | 2026-12-28 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | Nguyễn Lê Huy Tâm | Nguyễn Lê Huy Tâm | Done |

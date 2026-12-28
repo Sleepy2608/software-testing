@@ -191,7 +191,10 @@ export const authSyncConfig = {
 // ─── Token refresh ────────────────────────────────────────────────────────────
 
 let isRefreshing = false;
-let pendingRequests: Array<(token: string) => void> = [];
+let pendingRequests: Array<{
+  resolve: (token: string) => void;
+  reject: (error: Error) => void;
+}> = [];
 
 async function attemptRefresh(): Promise<string> {
   const refreshToken = getRefreshToken();
@@ -297,21 +300,34 @@ async function request<T = unknown>(
   if (response.status === 401 && !skipAuth && getRefreshToken()) {
     if (isRefreshing) {
       const newToken = await new Promise<string>((resolve, reject) => {
-        pendingRequests.push((token) => resolve(token));
-        setTimeout(() => reject(new Error('Refresh timeout')), 10000);
+        const timer = setTimeout(() => reject(new Error('Refresh timeout')), 10000);
+        pendingRequests.push({
+          resolve: (token) => {
+            clearTimeout(timer);
+            resolve(token);
+          },
+          reject: (err) => {
+            clearTimeout(timer);
+            reject(err);
+          },
+        });
       });
       response = await doFetch(newToken);
     } else {
       isRefreshing = true;
       try {
         const newToken = await attemptRefresh();
-        pendingRequests.forEach((cb) => cb(newToken));
+        const queued = pendingRequests;
         pendingRequests = [];
         isRefreshing = false;
+        queued.forEach(({ resolve }) => resolve(newToken));
         response = await doFetch(newToken);
       } catch {
-        isRefreshing = false;
+        const sessionError = new Error('Session expired. Please log in again.');
+        const queued = pendingRequests;
         pendingRequests = [];
+        isRefreshing = false;
+        queued.forEach(({ reject }) => reject(sessionError));
         clearAuth();
         if (typeof window !== 'undefined') {
           const pathname = window.location.pathname;
@@ -320,7 +336,7 @@ async function request<T = unknown>(
             : '/login';
           window.location.href = loginPath;
         }
-        throw new Error('Session expired. Please log in again.');
+        throw sessionError;
       }
     }
   }

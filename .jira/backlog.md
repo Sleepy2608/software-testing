@@ -43,4 +43,10 @@ Chưa có Subtask nào.
 
 ## Bugs
 
-Chưa có Bug nào.
+| Key | Tiêu đề | Story Points | Priority | Due Date | Epic | Sprint | Assignee | Reporter | Trạng thái |
+|---|---|---:|---|---|---|---|---|---|---|
+| `STH-21` | [BUG] Lỗi không cho chọn gói Free mặc định (#24) | 2 | Highest | 2026-12-28 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | SCRUM Sprint 1 | Phan Viết Vỹ | Nguyễn Lê Huy Tâm | Done |
+| `STH-22` | [BUG] SePay webhook bỏ qua xác thực khi thiếu header Authorization và dùng default secret key | 2 | Highest | 2026-12-28 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | SCRUM Sprint 1 | Nguyễn Lê Huy Tâm | Nguyễn Lê Huy Tâm | Done |
+| `STH-23` | [BUG] JWT Access Token và Refresh Token không tách biệt token_type khi xác thực | 2 | Highest | 2026-12-28 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | SCRUM Sprint 1 | Nguyễn Lê Huy Tâm | Nguyễn Lê Huy Tâm | Done |
+| `STH-24` | [BUG] CORS wildcard, Actuator lộ chi tiết/env và Swagger UI trỏ localhost trên bản deploy | 2 | High | 2026-12-28 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | SCRUM Sprint 1 | Nguyễn Lê Huy Tâm | Nguyễn Lê Huy Tâm | Done |
+| `STH-25` | [BUG] Frontend thiếu chuẩn hóa dấu / cuối NEXT_PUBLIC_API_URL và treo hàng đợi refresh token | 2 | High | 2026-12-28 | EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1 | SCRUM Sprint 1 | Nguyễn Lê Huy Tâm | Nguyễn Lê Huy Tâm | Done |

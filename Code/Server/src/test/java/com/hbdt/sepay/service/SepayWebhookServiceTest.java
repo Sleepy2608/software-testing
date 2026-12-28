@@ -159,7 +159,7 @@ class SepayWebhookServiceTest {
         when(subscriptionRepository.findTopByBusinessIdAndStatusOrderByCreatedAtDesc(50L, SubscriptionStatus.ACTIVE))
                 .thenReturn(Optional.of(sub));
 
-        SepayWebhookResponse response = sepayWebhookService.processWebhook(payload, null);
+        SepayWebhookResponse response = sepayWebhookService.processWebhook(payload, "Apikey " + TEST_SECRET);
 
         assertNotNull(response);
         assertTrue(response.isSuccess());
@@ -185,7 +185,7 @@ class SepayWebhookServiceTest {
 
         when(paymentHistoryRepository.findByTransactionId("SEPAY-92704")).thenReturn(Optional.of(existing));
 
-        SepayWebhookResponse response = sepayWebhookService.processWebhook(payload, null);
+        SepayWebhookResponse response = sepayWebhookService.processWebhook(payload, "Apikey " + TEST_SECRET);
 
         assertTrue(response.isSuccess());
         assertTrue(response.getMessage().contains("đã được xử lý trước đó"));
@@ -208,6 +208,25 @@ class SepayWebhookServiceTest {
     }
 
     @Test
+    @DisplayName("Từ chối request khi thiếu header Authorization hoặc chưa cấu hình Secret Key")
+    void testRejectMissingAuthorizationHeaderAndBlankSecret() {
+        SepayWebhookPayload payload = SepayWebhookPayload.builder()
+                .id(92704L)
+                .transferType("in")
+                .content("HBDT SUB-TEST-123")
+                .build();
+
+        assertThrows(BadRequestException.class,
+                () -> sepayWebhookService.processWebhook(payload, null));
+        assertThrows(BadRequestException.class,
+                () -> sepayWebhookService.processWebhook(payload, "   "));
+
+        ReflectionTestUtils.setField(sepayWebhookService, "secretKey", "");
+        assertThrows(BadRequestException.class,
+                () -> sepayWebhookService.processWebhook(payload, "Apikey " + TEST_SECRET));
+    }
+
+    @Test
     @DisplayName("Bỏ qua giao dịch tiền ra (transferType = out)")
     void testIgnoreOutgoingTransfer() {
         SepayWebhookPayload payload = SepayWebhookPayload.builder()
@@ -216,7 +235,7 @@ class SepayWebhookServiceTest {
                 .content("HBDT refund")
                 .build();
 
-        SepayWebhookResponse response = sepayWebhookService.processWebhook(payload, null);
+        SepayWebhookResponse response = sepayWebhookService.processWebhook(payload, "Apikey " + TEST_SECRET);
 
         assertTrue(response.isSuccess());
         assertTrue(response.getMessage().contains("Bỏ qua giao dịch tiền ra"));
@@ -235,7 +254,7 @@ class SepayWebhookServiceTest {
                 .content("HBDT RENEW 50 1")
                 .build();
 
-        SepayWebhookResponse response = sepayWebhookService.processWebhook(payload, null);
+        SepayWebhookResponse response = sepayWebhookService.processWebhook(payload, "Apikey " + TEST_SECRET);
 
         assertNotNull(response);
         assertTrue(response.isSuccess());

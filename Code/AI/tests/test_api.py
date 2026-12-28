@@ -44,6 +44,17 @@ class ApiEndpointTests(unittest.TestCase):
         self.assertEqual(body["model"], "qwen3.8-flash")
         self.assertFalse(body["live_verified"])
 
+    def test_ready_returns_503_when_bai_settings_missing(self):
+        self._override_settings(
+            api_secret="internal-secret",
+            api_key="",
+            model="",
+            enable_heuristic_fallback=True,
+        )
+        res = self.client.get("/api/v1/ai/ready", headers=self.headers)
+        self.assertEqual(res.status_code, 503)
+        self.assertEqual(res.json()["detail"]["code"], "BAI_NOT_CONFIGURED")
+
     def test_parse_order_uses_heuristic_fallback_when_enabled(self):
         self._override_settings(
             api_secret="internal-secret",
