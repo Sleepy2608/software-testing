@@ -57,7 +57,7 @@
     {
       "id": 1,
       "name": "SCRUM Sprint 1",
-      "state": "future",
+      "state": "active",
       "startDate": "2026-12-19",
       "endDate": "2026-12-25",
       "issues": [
@@ -70,7 +70,12 @@
         "STH-14",
         "STH-15",
         "STH-16",
-        "STH-17"
+        "STH-17",
+        "STH-21",
+        "STH-22",
+        "STH-23",
+        "STH-24",
+        "STH-25"
       ]
     }
   ],
@@ -283,6 +288,76 @@
       "epicKey": "STH-7",
       "sprint": "SCRUM Sprint 1",
       "assignee": null,
+      "reporter": "Nguyễn Lê Huy Tâm"
+    },
+    {
+      "key": "STH-21",
+      "summary": "[BUG] Lỗi không cho chọn gói Free mặc định (#24)",
+      "type": "Bug",
+      "storyPoints": 2,
+      "priority": "Highest",
+      "dueDate": "2026-12-28",
+      "status": "Done",
+      "epic": "EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1",
+      "epicKey": "STH-7",
+      "sprint": "SCRUM Sprint 1",
+      "assignee": "Phan Viết Vỹ",
+      "reporter": "Nguyễn Lê Huy Tâm"
+    },
+    {
+      "key": "STH-22",
+      "summary": "[BUG] SePay webhook bỏ qua xác thực khi thiếu header Authorization và dùng default secret key",
+      "type": "Bug",
+      "storyPoints": 2,
+      "priority": "Highest",
+      "dueDate": "2026-12-28",
+      "status": "Done",
+      "epic": "EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1",
+      "epicKey": "STH-7",
+      "sprint": "SCRUM Sprint 1",
+      "assignee": "Nguyễn Lê Huy Tâm",
+      "reporter": "Nguyễn Lê Huy Tâm"
+    },
+    {
+      "key": "STH-23",
+      "summary": "[BUG] JWT Access Token và Refresh Token không tách biệt token_type khi xác thực",
+      "type": "Bug",
+      "storyPoints": 2,
+      "priority": "Highest",
+      "dueDate": "2026-12-28",
+      "status": "Done",
+      "epic": "EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1",
+      "epicKey": "STH-7",
+      "sprint": "SCRUM Sprint 1",
+      "assignee": "Nguyễn Lê Huy Tâm",
+      "reporter": "Nguyễn Lê Huy Tâm"
+    },
+    {
+      "key": "STH-24",
+      "summary": "[BUG] CORS wildcard, Actuator lộ chi tiết/env và Swagger UI trỏ localhost trên bản deploy",
+      "type": "Bug",
+      "storyPoints": 2,
+      "priority": "High",
+      "dueDate": "2026-12-28",
+      "status": "Done",
+      "epic": "EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1",
+      "epicKey": "STH-7",
+      "sprint": "SCRUM Sprint 1",
+      "assignee": "Nguyễn Lê Huy Tâm",
+      "reporter": "Nguyễn Lê Huy Tâm"
+    },
+    {
+      "key": "STH-25",
+      "summary": "[BUG] Frontend thiếu chuẩn hóa dấu / cuối NEXT_PUBLIC_API_URL và treo hàng đợi refresh token",
+      "type": "Bug",
+      "storyPoints": 2,
+      "priority": "High",
+      "dueDate": "2026-12-28",
+      "status": "Done",
+      "epic": "EPIC 2: Rà soát SRS, Thiết lập CI/CD, Postman, SonarQube & Triển khai kiểm thử Tuần 1",
+      "epicKey": "STH-7",
+      "sprint": "SCRUM Sprint 1",
+      "assignee": "Nguyễn Lê Huy Tâm",
       "reporter": "Nguyễn Lê Huy Tâm"
     }
   ]

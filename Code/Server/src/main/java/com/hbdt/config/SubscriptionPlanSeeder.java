@@ -38,22 +38,25 @@ public class SubscriptionPlanSeeder implements DataSeeder {
 
     @Override
     public void seed() {
-        if (subscriptionPlanRepository.count() > 0) {
+        int created = 0;
+        created += createPlanIfMissing("FREE", "Gói Miễn Phí", "Dùng thử cơ bản cho cửa hàng mới", "0", "0");
+        created += createPlanIfMissing("STANDARD", "Gói Standard", "Quản lý kho, công nợ và sổ kế toán", "199000", "1990000");
+        created += createPlanIfMissing("VIP", "Gói Cao Cấp (VIP)", "Đầy đủ tính năng cao cấp & Trợ lý AI", "399000", "4500000");
+
+        if (created == 0) {
             return;
         }
-
-        // Giá lấy theo seed/subscription_plans.json
-        createPlan("FREE", "Gói Miễn Phí", "Dùng thử cơ bản cho cửa hàng mới", "0", "0");
-        createPlan("STANDARD", "Gói Standard", "Quản lý kho, công nợ và sổ kế toán", "199000", "1990000");
-        createPlan("VIP", "Gói Cao Cấp (VIP)", "Đầy đủ tính năng cao cấp & Trợ lý AI", "399000", "4500000");
-        logger.info("Đã khởi tạo 3 gói dịch vụ mặc định");
+        logger.info("Đã khởi tạo {} gói dịch vụ mặc định còn thiếu", created);
 
         // FeatureEntitlementSeeder chạy trước khi có gói nên phải gán lại tính năng cho các gói vừa tạo
         featureEntitlementSeeder.run();
     }
 
-    private void createPlan(String code, String name, String description,
-                            String monthlyPrice, String annualPrice) {
+    private int createPlanIfMissing(String code, String name, String description,
+                                    String monthlyPrice, String annualPrice) {
+        if (subscriptionPlanRepository.existsByPlanCodeIgnoreCase(code)) {
+            return 0;
+        }
         subscriptionPlanRepository.save(SubscriptionPlan.builder()
                 .planCode(code)
                 .planName(name)
@@ -62,5 +65,6 @@ public class SubscriptionPlanSeeder implements DataSeeder {
                 .annualPrice(new BigDecimal(annualPrice))
                 .status(ACTIVE)
                 .build());
+        return 1;
     }
 }
