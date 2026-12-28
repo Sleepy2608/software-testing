@@ -24,8 +24,8 @@ if errorlevel 1 (
 )
 
 if not defined JAVA_HOME (
-    if exist "C:\Program Files\Eclipse Adoptium\jdk-21.0.12.8-hotspot" (
-        set "JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-21.0.12.8-hotspot"
+    for /d %%d in ("C:\Program Files\Eclipse Adoptium\jdk-21*" "C:\Program Files\Java\jdk-21*" "C:\Program Files\Microsoft\jdk-21*") do (
+        if not defined JAVA_HOME if exist "%%~d\bin\java.exe" set "JAVA_HOME=%%~d"
     )
 )
 
@@ -35,6 +35,7 @@ if exist ".env" goto :env_ok
 echo [CANH BAO] Chua co %BE_DIR%\.env
 if exist ".env.example" echo             Tao nhanh bang lenh: copy .env.example .env
 echo             Sau do dien DB_HOST / DB_PORT / DB_NAME / DB_USERNAME / DB_PASSWORD.
+echo             Them AI_SERVICE_API_SECRET va CORS_ALLOWED_ORIGINS neu can.
 echo.
 
 :env_ok

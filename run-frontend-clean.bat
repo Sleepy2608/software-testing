@@ -32,6 +32,13 @@ if /i not "%CONFIRM%"=="y" (
 
 cd /d "%FE_DIR%"
 
+if not exist ".env.local" if not exist ".env" (
+    echo.
+    echo [CANH BAO] Chua co .env.local trong %FE_DIR%
+    echo             Mac dinh app goi Backend local. Neu muon chi dinh ro:
+    echo               NEXT_PUBLIC_API_URL=http://localhost:8080
+)
+
 echo.
 echo [1/4] Xoa thu muc .next ...
 if exist ".next" rmdir /s /q ".next"

@@ -34,6 +34,13 @@ echo [OK] Node.js %NODE_VER%
 
 cd /d "%FE_DIR%"
 
+if not exist ".env.local" if not exist ".env" (
+    echo.
+    echo [CANH BAO] Chua co .env.local trong %FE_DIR%
+    echo             Mac dinh app goi Backend local. Neu muon chi dinh ro:
+    echo               NEXT_PUBLIC_API_URL=http://localhost:8080
+)
+
 if not exist "node_modules" (
     echo.
     echo [1/2] Chua co node_modules - dang chay "npm install" ...
