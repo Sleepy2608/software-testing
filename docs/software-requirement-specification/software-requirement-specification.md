@@ -8,13 +8,13 @@
 
 **Viết tắt:** HBDT
 
-**Phiên bản:** 1.5
+**Phiên bản:** 1.6
 
 **Loại tài liệu:** Đặc tả yêu cầu phần mềm
 
 **Môn học:** Kiểm thử phần mềm (Software Testing) - kế thừa mã nguồn từ đồ án Lập trình Java
 
-**Cập nhật gần đây:** 26/12/2026
+**Cập nhật gần đây:** 30/12/2026
 
 ---
 
@@ -3004,6 +3004,84 @@ Quản trị viên
 - Thông báo hệ thống được gửi đến người dùng.
 - Cập nhật cấu hình AI được áp dụng mà không làm gián đoạn dịch vụ.
 
+> **Ghi chú phạm vi giao diện hiện tại:** Repo `software-testing` có 51/51 Backend controllers khớp hoàn toàn với đồ án gốc, nhưng 2 trang cài đặt `app/admin/settings/page.tsx` và `app/manager/settings/page.tsx` chưa có trong repo này.
+
+---
+
+# HBDT-13 Các phân hệ bổ sung đã triển khai trong mã nguồn
+
+Các yêu cầu dưới đây phản ánh đầy đủ những tính năng **đã có mã nguồn thực tế** trong repository `Sleepy2608/software-testing` (được kiểm chứng trên 51 Backend controllers).
+
+## HBDT-13.1 Quản lý mã giảm giá / Bypass Key (`SCRUM-140`)
+
+- **Mã yêu cầu:** `HBDT-13.1` | **Độ ưu tiên:** P1 - Cao
+- **Tác nhân:** Admin, Manager, Chủ hộ kinh doanh (Owner)
+- **Controller:** `CouponManagementController`, `OwnerCouponController`
+- **Mô tả & Tiêu chí chấp nhận:** Admin/Manager tạo, bật/tắt, quản lý hạn mức sử dụng mã giảm giá hoặc mã kích hoạt Bypass Key (20 ký tự chữ và số); Owner áp dụng mã khi đăng ký/gia hạn gói dịch vụ, hệ thống kiểm tra hiệu lực và chống dùng vượt quá `maxUses`.
+
+## HBDT-13.2 Điều khoản & Chấp thuận quyền riêng tư (`SCRUM-21`)
+
+- **Mã yêu cầu:** `HBDT-13.2` | **Độ ưu tiên:** P0 - Bắt buộc
+- **Tác nhân:** Chủ hộ kinh doanh (Owner), Người dùng đăng ký
+- **Controller:** `ConsentController`
+- **Mô tả & Tiêu chí chấp nhận:** Ghi nhận việc người dùng đồng ý Điều khoản sử dụng và Chính sách bảo mật trước khi kích hoạt tài khoản hoặc sử dụng nền tảng; lưu vết thời gian và phiên bản điều khoản.
+
+## HBDT-13.3 Phân quyền tính năng theo gói - Feature Entitlement (`SCRUM-40`)
+
+- **Mã yêu cầu:** `HBDT-13.3` | **Độ ưu tiên:** P0 - Bắt buộc
+- **Tác nhân:** Admin, Hệ thống, Chủ hộ kinh doanh (Owner)
+- **Controller / Seeder:** `EntitlementController`, `FeatureAdminController`, `SubscriptionLifecycleController`, `FeatureEntitlementSeeder`
+- **Mô tả & Tiêu chí chấp nhận:** Ánh xạ danh sách 10 tính năng cốt lõi (`PRODUCT_MANAGEMENT`, `INVENTORY_MANAGEMENT`, `SALES_ORDER`, `ACCOUNTING_BOOK`, `AI_ASSISTANT`, ...) vào từng gói dịch vụ (`FREE`, `STANDARD`, `VIP`) kèm giới hạn quota; không ghi đè cấu hình Admin đã tùy chỉnh khi restart server.
+
+## HBDT-13.4 Import sản phẩm từ tệp Excel/CSV (`SCRUM-35`)
+
+- **Mã yêu cầu:** `HBDT-13.4` | **Độ ưu tiên:** P1 - Cao
+- **Tác nhân:** Chủ hộ kinh doanh (Owner)
+- **Controller:** `ProductImportController` (`/api/v1/products/import/**`)
+- **Mô tả & Tiêu chí chấp nhận:** Cho phép tải file mẫu, upload danh sách sản phẩm hàng loạt theo đúng `businessId` của hộ kinh doanh (chặn role khác), kiểm tra dữ liệu đầu vào và báo lỗi từng dòng không hợp lệ.
+
+## HBDT-13.5 Quản lý phản hồi người dùng (`SCRUM-88`)
+
+- **Mã yêu cầu:** `HBDT-13.5` | **Độ ưu tiên:** P1 - Cao
+- **Tác nhân:** Owner, Manager, Admin
+- **Controller:** `FeedbackController`
+- **Mô tả & Tiêu chí chấp nhận:** Owner gửi phản hồi/báo lỗi sử dụng; Manager/Admin xem danh sách, lọc trạng thái và phản hồi xử lý.
+
+## HBDT-13.6 Thông báo toàn hệ thống (`SCRUM-96`)
+
+- **Mã yêu cầu:** `HBDT-13.6` | **Độ ưu tiên:** P1 - Cao
+- **Tác nhân:** Admin, Manager, Người dùng
+- **Controller:** `AnnouncementController`
+- **Mô tả & Tiêu chí chấp nhận:** Admin phát hành và quản lý thông báo bảo trì/cập nhật toàn nền tảng; người dùng xem thông báo đang có hiệu lực.
+
+## HBDT-13.7 Dữ liệu địa giới hành chính (Tỉnh/Huyện/Xã)
+
+- **Mã yêu cầu:** `HBDT-13.7` | **Độ ưu tiên:** P1 - Cao
+- **Tác nhân:** Người dùng công cộng, Owner
+- **Controller / Initializer:** `ReferenceController` (`/api/reference/**`), `GeoDataInitializer`
+- **Mô tả & Tiêu chí chấp nhận:** Cung cấp API công khai không cần đăng nhập trả danh sách 63 tỉnh, 696 huyện và 10.051 xã (có thể tắt tự tải lúc khởi động qua `APP_REFERENCE_DATA_ENABLED=false`).
+
+## HBDT-13.8 Quản trị Seed & Khởi tạo gói mặc định (`SCRUM-119`, `SCRUM-129`, `PR #23`)
+
+- **Mã yêu cầu:** `HBDT-13.8` | **Độ ưu tiên:** P0 - Bắt buộc
+- **Tác nhân:** Admin, Hệ thống
+- **Controller / Seeder:** `SeedController` (`/api/seed/**`), `SubscriptionPlanSeeder`, `SeedService`
+- **Mô tả & Tiêu chí chấp nhận:** Chỉ `ADMIN` truy cập snapshot/restore dữ liệu có mã hóa; `SeedService` đối chiếu tên bảng từ `DatabaseMetaData` allow-list. Khi môi trường Docker/deploy không có thư mục `seed/`, `SubscriptionPlanSeeder` tự bổ sung từng gói còn thiếu (`FREE`, `STANDARD`, `VIP`) và ánh xạ feature entitlement mà không ghi đè gói đã tồn tại.
+
+## HBDT-13.9 Phân quyền vận hành riêng cho vai trò `MANAGER`
+
+- **Mã yêu cầu:** `HBDT-13.9` | **Độ ưu tiên:** P0 - Bắt buộc
+- **Tác nhân:** Manager
+- **Controller:** `ManagerBusinessOwnerController` (`/api/manager/**`)
+- **Mô tả & Tiêu chí chấp nhận:** Manager giám sát hồ sơ hộ kinh doanh, hóa đơn dịch vụ, mã giảm giá và phân tích nền tảng (`/api/platform/analytics/**`, `/api/platform/coupons/**`), nhưng bị chặn truy cập `/api/admin/**` và `/api/seed/**`.
+
+## HBDT-13.10 Quản lý hồ sơ cá nhân Admin và Employee
+
+- **Mã yêu cầu:** `HBDT-13.10` | **Độ ưu tiên:** P1 - Cao
+- **Tác nhân:** Admin, Employee
+- **Controller:** `AdminProfileController`, `EmployeeProfileController`
+- **Mô tả & Tiêu chí chấp nhận:** Cho phép Admin và Employee tự cập nhật thông tin cá nhân, avatar và đổi mật khẩu trong phạm vi tài khoản của mình.
+
 ---
 
 # 7. Yêu cầu phi chức năng
@@ -3211,6 +3289,17 @@ Các yêu cầu phi chức năng sau đây xác định các thuộc tính chấ
 
 ---
 
+### NFR-17 Bảo mật và độ ổn định khi triển khai Production (`PR #29`, `7df1a42`)
+
+| Thuộc tính | Mô tả |
+|-----------|-------------|
+| ID | NFR-17 |
+| Tên | Xác thực fail-closed, tách biệt JWT, CORS, Actuator và HikariCP cloud |
+| Mô tả | (1) `SepayWebhookService` bắt buộc header `Authorization: Apikey <SEPAY_SECRET_KEY>` fail-closed bằng `MessageDigest.isEqual` và không hardcode secret key ở `prod`. (2) JWT tách claim `token_type` (`access` cho API thường, `refresh` chỉ cho `/api/auth/refresh-token`). (3) `CorsConfig` giới hạn theo `CORS_ALLOWED_ORIGINS`. (4) Actuator đặt `health.show-details=when_authorized` và `management.info.env.enabled=false`. (5) `OpenApiConfig` và `ImageStorageService` ưu tiên `APP_PUBLIC_BASE_URL`. (6) HikariCP tối ưu `max-lifetime=240000` và `keepalive-time=60000` cho MySQL cloud (Aiven). (7) Frontend chuẩn hóa `API_BASE` qua `app/lib/apiBase.ts` và sửa hàng đợi `pendingRequests` reject ngay khi refresh lỗi. |
+| Tiêu chí chấp nhận | Backend/Frontend/AI pass toàn bộ unit test và build (`420` Backend tests, `100` Frontend tests + `next build`, `28` AI tests); gọi webhook thiếu header hoặc gọi API bằng refresh token đều bị từ chối. |
+
+---
+
 # 8. Yêu cầu cơ sở dữ liệu
 
 ## 8.1. MySQL: Các bảng chính
@@ -3315,9 +3404,10 @@ Ma trận sau ánh xạ từng yêu cầu người dùng từ tài liệu URD đ
 | HBDT-10 Ghi sổ kế toán tự động | 9 | 8 | 1 |
 | HBDT-11 Báo cáo & Phân tích | 5 | 4 | 1 |
 | HBDT-12 Quản trị hệ thống | 4 | 3 | 1 |
-| **Tổng chức năng** | **65** | **57** | **7** |
-| Yêu cầu phi chức năng | 16 | - | - |
-| **Tổng cộng** | **81** | - | - |
+| HBDT-13 Các phân hệ bổ sung đã triển khai | 10 | 4 | 6 |
+| **Tổng chức năng** | **75** | **61** | **13** |
+| Yêu cầu phi chức năng | 17 | - | - |
+| **Tổng cộng** | **92** | - | - |
 
 ---
 
@@ -3344,9 +3434,14 @@ Bảng sau tổng hợp các điểm cuối REST API chính của hệ thống.
 | Báo cáo & Phân tích | `/api/reports/*` | 6 |
 | Quản trị (gồm `/api/admin/report-templates/*`) | `/api/admin/*` | 13 |
 | Thông báo | `/api/notifications/*` | 4 |
-| Cổng thanh toán SePay | `/api/sepay/*` (webhook, health) | 2 |
+| Cổng thanh toán SePay | `/api/sepay/*` (webhook, ipn, health) | 3 |
+| Điều khoản & Tham chiếu địa giới | `/api/consent/*`, `/api/reference/*` | 4+ |
+| Phản hồi & Thông báo hệ thống | `/api/feedback/*`, `/api/announcements/*` | 6+ |
+| Mã giảm giá / Bypass Key | `/api/platform/coupons/*`, `/api/owner/coupons/*` | 6+ |
+| Phân quyền gói & Import sản phẩm | `/api/entitlements/*`, `/api/v1/products/import/*` | 5+ |
+| Vận hành Manager & Seed | `/api/manager/*`, `/api/seed/*` | 8+ |
 | Giám sát & Tài liệu API | `/actuator/*`, `/swagger-ui.html`, `/v3/api-docs` | 4 |
-| **Tổng cộng** | | **~107** |
+| **Tổng cộng** | | **~137** |
 
 > **Ghi chú (cập nhật theo nhánh `feature/AI_Service`):** `/api/ai/*` gồm `parse-order`, `drafts`, `drafts/{id}/reject`, `draft-bookkeeping`, `health`; `/api/accounting/*` gồm `books`, `books/review`, `books/tax-payments`, `template-reports`; `/api/admin/*` bổ sung 3 endpoint quản lý biểu mẫu báo cáo và phiên bản. AI Service (Python/FastAPI) có hợp đồng riêng, không tính vào bảng trên.
 
@@ -3354,8 +3449,8 @@ Bảng sau tổng hợp các điểm cuối REST API chính của hệ thống.
 
 | Tiền tố | Ý nghĩa | Ví dụ | Ghi chú |
 |---------|---------|-------|---------|
-| `HBDT-01` đến `HBDT-12` | Mã module yêu cầu chức năng | HBDT-05.3 = Quản lý hình ảnh sản phẩm | Mã `HBDT` chỉ để tham khảo; phân công nhiệm vụ được quản lý trên [Jira (STH)](https://software-testing-hbdt.atlassian.net/jira/software/projects/STH/summary) |
-| `NFR-01` đến `NFR-16` | Mã yêu cầu phi chức năng | NFR-03 = Thời gian phản hồi | Theo dõi tiến độ trên [Jira (STH)](https://software-testing-hbdt.atlassian.net/jira/software/projects/STH/summary) |
+| `HBDT-01` đến `HBDT-13` | Mã module yêu cầu chức năng | HBDT-05.3 = Quản lý hình ảnh sản phẩm | Mã `HBDT` chỉ để tham khảo; phân công nhiệm vụ được quản lý trên [Jira (STH)](https://software-testing-hbdt.atlassian.net/jira/software/projects/STH/summary) |
+| `NFR-01` đến `NFR-17` | Mã yêu cầu phi chức năng | NFR-03 = Thời gian phản hồi | Theo dõi tiến độ trên [Jira (STH)](https://software-testing-hbdt.atlassian.net/jira/software/projects/STH/summary) |
 | `P0` | Độ ưu tiên: Bắt buộc | - | - |
 | `P1` | Độ ưu tiên: Cao (nên có) | - | - |
 
@@ -3412,3 +3507,4 @@ Bảng sau tổng hợp các điểm cuối REST API chính của hệ thống.
 | 1.3 | 03/11/2026 | Tích hợp Cổng thanh toán tự động SePay (VietQR động, Webhook, IPN), quản lý mã kích hoạt Bypass Key 20 ký tự, cập nhật endpoint thanh toán và đối soát tự động |
 | 1.4 | 04/11/2026 | Tối ưu hóa và hoàn thiện Cổng thanh toán SePay: chuẩn hóa cú pháp chuyển khoản onboarding, xác thực số tài khoản thụ hưởng, cơ chế phản hồi HTTP 200 chống retry lỗi và tối ưu hóa polling realtime không cache |
 | 1.5 | 26/12/2026 | Đồng bộ tài liệu theo repo Software Testing (`STH`): cập nhật tech stack thật (Next.js 16.2.11, React 19.2.4, Tailwind 4, Spring Boot 3.3.0, MySQL 8.0, Springdoc OpenAPI, Actuator), bổ sung NFR-15 (bảo mật đầu vào, CI/CD `permissions: contents: read`, Gitleaks, CodeQL) và NFR-16 (kiểm thử tự động & độ phủ), thêm `/api/sepay/*` và `/actuator/*`, sửa bảng §8.1/§9.1, cập nhật Jira `STH` & trạng thái `In Test` |
+| 1.6 | 30/12/2026 | Bổ sung phân hệ `HBDT-13` (10 tính năng có thật trong 51 Backend controllers nhưng chưa có mục riêng trong SRS: Coupon/Bypass Key, Consent, Feature Entitlement, Product Import, Feedback, Announcements, Geo Reference, Seed & SubscriptionPlanSeeder, Manager scope, Admin/Employee profile), bổ sung `NFR-17` (SePay fail-closed, JWT `token_type`, CORS allow-list, Actuator hardening, HikariCP cloud, `APP_PUBLIC_BASE_URL`, Frontend `API_BASE` & refresh queue), cập nhật §9.2 (`75` FR, `17` NFR, tổng `92`), §10.1 và ghi chú 2 trang settings chưa có trong repo `software-testing` |
