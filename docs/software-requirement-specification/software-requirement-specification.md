@@ -3476,27 +3476,8 @@ Bảng sau tổng hợp các điểm cuối REST API chính của hệ thống.
 | `Done` | Hoàn thành | Công việc đã được phát triển, kiểm thử và nghiệm thu thành công. | Không thực hiện chỉnh sửa thêm, trừ khi phát sinh yêu cầu hoặc lỗi mới |
 
 **WORKFLOW**
-```text
-                                          To Do
-                                             │
-                                             ▼
-                                       In Progress
-                                             │
-                                             ▼
-                                       In Review
-                                             │
-                                    ┌───────┴────────┐
-                                    │                │
-                                 Có lỗi/Cần sửa      ▼
-                                    │             Testing
-                                    ▼                │                
-                              In Progress     ┌──────┴───────┐
-                                              │              │
-                                          Test không đạt     ▼
-                                              │             Done
-                                              ▼
-                                           In Progress
-```
+
+![Quy trình trạng thái công việc Jira (STH Workflow)](../diagrams/jira-workflow.svg)
 
 ## 10.4. Lịch sử phiên bản tài liệu
 
