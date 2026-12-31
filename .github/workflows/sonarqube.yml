@@ -1,0 +1,88 @@
+name: SonarQube Analysis
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths-ignore:
+      - 'docs/**'
+      - 'docs-software-testing/**'
+      - '**.md'
+      - 'LICENSE'
+  pull_request:
+    branches: [ main, develop ]
+    paths-ignore:
+      - 'docs/**'
+      - 'docs-software-testing/**'
+      - '**.md'
+      - 'LICENSE'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  sonarqube:
+    name: SonarQube Scan (Java / TS / Python)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check SonarQube configuration
+        id: sonar_cfg
+        env:
+          HAS_TOKEN: ${{ secrets.SONAR_TOKEN != '' }}
+          HAS_HOST: ${{ secrets.SONAR_HOST_URL != '' }}
+        run: |
+          if [ "$HAS_TOKEN" = "true" ] && [ "$HAS_HOST" = "true" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::SonarQube scan skipped because SONAR_TOKEN or SONAR_HOST_URL secret is not configured yet."
+          fi
+
+      - name: Checkout repository
+        if: steps.sonar_cfg.outputs.enabled == 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 21 (Temurin)
+        if: steps.sonar_cfg.outputs.enabled == 'true'
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Build and test Backend for JaCoCo coverage
+        if: steps.sonar_cfg.outputs.enabled == 'true'
+        working-directory: Code/Server
+        run: |
+          chmod +x mvnw
+          ./mvnw test -B --no-transfer-progress
+
+      - name: Set up Python 3.12
+        if: steps.sonar_cfg.outputs.enabled == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: Code/AI/requirements.txt
+
+      - name: Generate AI coverage XML
+        if: steps.sonar_cfg.outputs.enabled == 'true'
+        working-directory: Code/AI
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt coverage
+          coverage run --source=src,main -m unittest discover -s tests -p "test_*.py"
+          coverage xml -o coverage.xml
+
+      - name: Run SonarQube Scan
+        if: steps.sonar_cfg.outputs.enabled == 'true'
+        uses: SonarSource/sonarqube-scan-action@v9
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}

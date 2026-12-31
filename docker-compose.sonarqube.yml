@@ -1,0 +1,55 @@
+services:
+  sonarqube-db:
+    image: postgres:16-alpine
+    container_name: hbdt-sonarqube-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${SONAR_DB_USER:-sonar}
+      POSTGRES_PASSWORD: ${SONAR_DB_PASSWORD:-sonar}
+      POSTGRES_DB: ${SONAR_DB_NAME:-sonarqube}
+    volumes:
+      - hbdt_sonarqube_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SONAR_DB_USER:-sonar} -d ${SONAR_DB_NAME:-sonarqube}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - hbdt-sonar-network
+
+  sonarqube:
+    image: sonarqube:community
+    container_name: hbdt-sonarqube
+    restart: unless-stopped
+    depends_on:
+      sonarqube-db:
+        condition: service_healthy
+    environment:
+      SONAR_JDBC_URL: jdbc:postgresql://sonarqube-db:5432/${SONAR_DB_NAME:-sonarqube}
+      SONAR_JDBC_USERNAME: ${SONAR_DB_USER:-sonar}
+      SONAR_JDBC_PASSWORD: ${SONAR_DB_PASSWORD:-sonar}
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    ports:
+      - "${SONAR_PORT:-9000}:9000"
+    volumes:
+      - hbdt_sonarqube_data:/opt/sonarqube/data
+      - hbdt_sonarqube_extensions:/opt/sonarqube/extensions
+      - hbdt_sonarqube_logs:/opt/sonarqube/logs
+    networks:
+      - hbdt-sonar-network
+
+volumes:
+  hbdt_sonarqube_db_data:
+    name: hbdt_sonarqube_db_data
+  hbdt_sonarqube_data:
+    name: hbdt_sonarqube_data
+  hbdt_sonarqube_extensions:
+    name: hbdt_sonarqube_extensions
+  hbdt_sonarqube_logs:
+    name: hbdt_sonarqube_logs
+
+networks:
+  hbdt-sonar-network:
+    name: hbdt-sonar-network
+    driver: bridge
