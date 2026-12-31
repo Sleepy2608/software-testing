@@ -32,6 +32,12 @@ public class DatabaseSeeder implements CommandLineRunner {
     @Value("${app.seed.demo-users-enabled:false}")
     private boolean demoUsersEnabled;
 
+    @Value("${app.seed.default-admin-enabled:true}")
+    private boolean defaultAdminEnabled;
+
+    @Value("${app.seed.disable-default-admin:false}")
+    private boolean disableDefaultAdmin;
+
     @Value("${app.seed.admin-username:admin}")
     private String adminUsername;
 
@@ -40,6 +46,15 @@ public class DatabaseSeeder implements CommandLineRunner {
 
     @Value("${app.seed.admin-email:admin@hbdt.com}")
     private String adminEmail;
+
+    @Value("${app.seed.extra-admin-username:}")
+    private String extraAdminUsername;
+
+    @Value("${app.seed.extra-admin-password:}")
+    private String extraAdminPassword;
+
+    @Value("${app.seed.extra-admin-email:}")
+    private String extraAdminEmail;
 
     public DatabaseSeeder(UserRepository userRepository, RoleRepository roleRepository, PasswordEncoder passwordEncoder, JdbcTemplate jdbcTemplate) {
         this.userRepository = userRepository;
@@ -156,8 +171,8 @@ public class DatabaseSeeder implements CommandLineRunner {
     }
 
     /**
-     * Đảm bảo tài khoản ADMIN mặc định (admin/admin) luôn tồn tại.
-     * Nếu tài khoản đang có role MANAGER, nâng cấp lên ADMIN.
+     * Đảm bảo các tài khoản ADMIN cấu hình qua biến môi trường tồn tại.
+     * Ở production (defaultAdminEnabled=false), không tự tạo tài khoản yếu admin/admin.
      */
     private void seedAdmin() {
         Role adminRole = roleRepository.findFirstByName(RoleType.ADMIN)
@@ -166,16 +181,51 @@ public class DatabaseSeeder implements CommandLineRunner {
             return;
         }
 
-        String targetUsername = (adminUsername == null || adminUsername.isBlank()) ? "admin" : adminUsername.trim();
-        String targetPassword = (adminPassword == null || adminPassword.isBlank()) ? "admin" : adminPassword;
-        String targetEmail = (adminEmail == null || adminEmail.isBlank()) ? "admin@hbdt.com" : adminEmail.trim();
+        String primaryUsername = defaultAdminEnabled
+                ? defaultIfBlank(adminUsername, "admin")
+                : trimToNull(adminUsername);
+        String primaryPassword = defaultAdminEnabled
+                ? (adminPassword == null || adminPassword.isBlank() ? "admin" : adminPassword)
+                : trimToNull(adminPassword);
+        String primaryEmail = defaultIfBlank(adminEmail, primaryUsername != null ? primaryUsername : "admin@hbdt.com");
 
+        if (primaryUsername != null && primaryPassword != null) {
+            upsertAdmin(adminRole, primaryUsername, primaryPassword, primaryEmail);
+        } else if (!defaultAdminEnabled) {
+            logger.info("Skipped default ADMIN seed because default-admin-enabled=false and APP_ADMIN_* is empty.");
+        }
+
+        String secondaryUsername = trimToNull(extraAdminUsername);
+        String secondaryPassword = trimToNull(extraAdminPassword);
+        if (secondaryUsername != null && secondaryPassword != null) {
+            String secondaryEmail = defaultIfBlank(extraAdminEmail, secondaryUsername);
+            upsertAdmin(adminRole, secondaryUsername, secondaryPassword, secondaryEmail);
+        }
+
+        if (disableDefaultAdmin
+                && !"admin".equalsIgnoreCase(primaryUsername)
+                && !"admin".equalsIgnoreCase(secondaryUsername)) {
+            userRepository.findByUsername("admin").ifPresent(legacyAdmin -> {
+                if (legacyAdmin.getStatus() != UserStatus.DEACTIVATED) {
+                    legacyAdmin.setStatus(UserStatus.DEACTIVATED);
+                    userRepository.save(legacyAdmin);
+                    logger.info("Deactivated legacy default 'admin' account.");
+                }
+            });
+        }
+    }
+
+    private void upsertAdmin(Role adminRole, String targetUsername, String targetPassword, String targetEmail) {
         userRepository.findByUsername(targetUsername).ifPresentOrElse(existing -> {
             boolean changed = false;
             if (existing.getRole() == null || existing.getRole().getName() != RoleType.ADMIN) {
                 existing.setRole(adminRole);
                 changed = true;
                 logger.info("Upgraded '{}' account to ADMIN", targetUsername);
+            }
+            if (existing.getStatus() != UserStatus.ACTIVE) {
+                existing.setStatus(UserStatus.ACTIVE);
+                changed = true;
             }
             if (!"admin".equals(targetPassword) && !passwordEncoder.matches(targetPassword, existing.getPassword())) {
                 existing.setPassword(passwordEncoder.encode(targetPassword));
@@ -198,6 +248,17 @@ public class DatabaseSeeder implements CommandLineRunner {
             userRepository.save(admin);
             logger.info("Seeded ADMIN account '{}'", targetUsername);
         });
+    }
+
+    private String trimToNull(String value) {
+        if (value == null) return null;
+        String trimmed = value.trim();
+        return trimmed.isEmpty() ? null : trimmed;
+    }
+
+    private String defaultIfBlank(String value, String fallback) {
+        String trimmed = trimToNull(value);
+        return trimmed != null ? trimmed : fallback;
     }
 
     private void seedOwnerUser() {
