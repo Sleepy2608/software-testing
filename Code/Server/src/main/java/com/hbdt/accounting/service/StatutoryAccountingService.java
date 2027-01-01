@@ -65,10 +65,10 @@ public class StatutoryAccountingService {
         this.auditLogService = auditLogService;
     }
 
-    @Transactional
+    @Transactional(readOnly = true)
     public StatutoryAccountingBooksResponse getBooks(String username, LocalDate from, LocalDate to) {
         Long businessId = businessContextService.requireBusinessId(username);
-        return buildBooks(businessId, from, to, normalizePeriod(from, to));
+        return buildBooks(businessId, from, to, normalizePeriod(from, to), false);
     }
 
     @Transactional
@@ -84,7 +84,7 @@ public class StatutoryAccountingService {
         Long businessId = businessContextService.requireBusinessId(username);
         User reviewer = userRepository.findByUsername(username)
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy tài khoản"));
-        StatutoryAccountingBooksResponse current = buildBooks(businessId, from, to, normalizePeriod(from, to));
+        StatutoryAccountingBooksResponse current = buildBooks(businessId, from, to, normalizePeriod(from, to), false);
         LocalDateTime now = LocalDateTime.now();
         String normalizedNote = note == null ? null : note.trim();
         AccountingReportReview savedReview = reviewRepository.save(AccountingReportReview.builder()
@@ -109,7 +109,7 @@ public class StatutoryAccountingService {
         User actor = userRepository.findByUsername(username)
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy tài khoản"));
         Period period = normalizePeriod(request.fromDate(), request.toDate());
-        buildBooks(businessId, request.fromDate(), request.toDate(), period);
+        buildBooks(businessId, request.fromDate(), request.toDate(), period, true);
         String taxCode = request.taxCode().trim().toUpperCase(Locale.ROOT);
         if (!Set.of("VAT", "PIT").contains(taxCode)) {
             throw new BadRequestException("Sắc thuế chỉ được là VAT hoặc PIT");
@@ -130,11 +130,11 @@ public class StatutoryAccountingService {
                 Map.of("paidBefore", paidBefore), Map.of("taxCode", taxCode,
                         "amount", money(request.paymentAmount()), "documentNumber",
                         request.documentNumber() == null ? "" : request.documentNumber()));
-        return buildBooks(businessId, request.fromDate(), request.toDate(), period);
+        return buildBooks(businessId, request.fromDate(), request.toDate(), period, true);
     }
 
     private StatutoryAccountingBooksResponse buildBooks(Long businessId, LocalDate requestedFrom,
-            LocalDate requestedTo, Period period) {
+            LocalDate requestedTo, Period period, boolean persistObligations) {
         List<RevenueLedgerEntry> entries = revenueLedgerRepository
                 .findAllByBusinessIdAndStatusAndConfirmedAtBetweenOrderByConfirmedAtAscIdAsc(
                         businessId, "ACTIVE", period.from(), period.to());
@@ -166,10 +166,12 @@ public class StatutoryAccountingService {
         BigDecimal vat = sum(s1.stream().map(S1TaxGroupSummaryResponse::vatPayable).toList());
         BigDecimal pit = sum(s1.stream().map(S1TaxGroupSummaryResponse::pitPayable).toList());
         List<S2InventoryBookItemResponse> s2 = buildS2(businessId, period);
-        S4TaxObligationResponse vatLine = syncTaxLine(businessId, period, "VAT",
-                "Thuế giá trị gia tăng", totalRevenue, vat);
-        S4TaxObligationResponse pitLine = syncTaxLine(businessId, period, "PIT",
-                "Thuế thu nhập cá nhân", totalRevenue, pit);
+        S4TaxObligationResponse vatLine = persistObligations
+                ? syncTaxLine(businessId, period, "VAT", "Thuế giá trị gia tăng", totalRevenue, vat)
+                : readTaxLine(businessId, period, "VAT", "Thuế giá trị gia tăng", totalRevenue, vat);
+        S4TaxObligationResponse pitLine = persistObligations
+                ? syncTaxLine(businessId, period, "PIT", "Thuế thu nhập cá nhân", totalRevenue, pit)
+                : readTaxLine(businessId, period, "PIT", "Thuế thu nhập cá nhân", totalRevenue, pit);
         List<S4TaxObligationResponse> s4 = List.of(vatLine, pitLine);
         BigDecimal totalTax = money(vat.add(pit));
         BigDecimal totalPaid = money(vatLine.paidAmount().add(pitLine.paidAmount()));
@@ -291,6 +293,20 @@ public class StatutoryAccountingService {
         return quantityChange.signum() < 0
                 ? balance.subtract(transactionValue)
                 : balance.add(transactionValue);
+    }
+
+    private S4TaxObligationResponse readTaxLine(Long businessId, Period period, String code,
+            String name, BigDecimal revenue, BigDecimal payable) {
+        // GET /api/accounting/books must stay side-effect-free so concurrent page loads
+        // (/books + /template-reports) never collide on uk_tax_types_code or uk_tax_obligations_business_code.
+        String obligationCode = obligationCode(code, period);
+        BigDecimal paid = taxObligationRepository
+                .findByBusinessIdAndObligationCode(businessId, obligationCode)
+                .map(obligation -> money(taxPaymentRepository.sumPaidByObligationId(obligation.getId())))
+                .orElse(money(BigDecimal.ZERO));
+        BigDecimal normalizedPayable = money(payable);
+        BigDecimal remaining = money(normalizedPayable.subtract(paid));
+        return new S4TaxObligationResponse(code, name, money(revenue), normalizedPayable, paid, remaining);
     }
 
     private S4TaxObligationResponse syncTaxLine(Long businessId, Period period, String code,

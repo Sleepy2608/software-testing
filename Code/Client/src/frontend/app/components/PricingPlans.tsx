@@ -3,50 +3,15 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { CheckCircle, ShieldCheck, RefreshCw } from 'lucide-react';
+import {
+  DEFAULT_PLANS,
+  type PublicPlan,
+  featuresForPlan,
+  formatVnd,
+  selectDisplayPlans,
+} from '../lib/pricingPlans';
 
 const API_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080').replace(/\/+$/, '');
-
-interface PublicPlan {
-  id: number;
-  planCode: string;
-  planName: string;
-  monthlyPrice: number;
-  annualPrice: number;
-  description?: string;
-  status: string;
-}
-
-const DEFAULT_PLANS: PublicPlan[] = [
-  {
-    id: 1,
-    planCode: 'FREE',
-    planName: 'Gói Miễn Phí',
-    monthlyPrice: 0,
-    annualPrice: 0,
-    description: 'Dùng thử cơ bản',
-    status: 'ACTIVE',
-  },
-  {
-    id: 2,
-    planCode: 'BASIC',
-    planName: 'Gói Cơ Bản',
-    monthlyPrice: 199000,
-    annualPrice: 2200000,
-    description: 'Cho hộ kinh doanh nhỏ',
-    status: 'ACTIVE',
-  },
-  {
-    id: 6,
-    planCode: 'VIP',
-    planName: 'Gói VIP',
-    monthlyPrice: 399000,
-    annualPrice: 4500000,
-    description: 'Đầy đủ sức mạnh AI & Kế toán tự động',
-    status: 'ACTIVE',
-  },
-];
-
-const ORDERED_CODES = ['FREE', 'BASIC', 'VIP'];
 
 export default function PricingPlans() {
   const [plans, setPlans] = useState<PublicPlan[]>(DEFAULT_PLANS);
@@ -58,15 +23,7 @@ export default function PricingPlans() {
         if (!response.ok) throw new Error('Cannot load plans');
         const payload = await response.json();
         const fetched: PublicPlan[] = payload.data || [];
-        
-        // Filter only FREE, BASIC, VIP and sort by ORDERED_CODES
-        const validPlans = fetched
-          .filter((p) => ORDERED_CODES.includes(p.planCode.toUpperCase()))
-          .sort((a, b) => ORDERED_CODES.indexOf(a.planCode.toUpperCase()) - ORDERED_CODES.indexOf(b.planCode.toUpperCase()));
-
-        if (validPlans.length > 0) {
-          setPlans(validPlans);
-        }
+        setPlans(selectDisplayPlans(fetched));
       })
       .catch(() => {
         // Fallback to default 3 plans on error
@@ -127,7 +84,7 @@ export default function PricingPlans() {
               </p>
 
               <ul className={`mt-7 space-y-3.5 text-xs sm:text-sm font-medium ${featured ? 'text-zinc-800' : 'text-zinc-200'}`}>
-                {featuresFor(code).map((feature) => (
+                {featuresForPlan(code).map((feature) => (
                   <li key={feature} className="flex items-center gap-3">
                     {featured ? (
                       <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0 text-zinc-950" />
@@ -155,36 +112,4 @@ export default function PricingPlans() {
       })}
     </div>
   );
-}
-
-function formatVnd(value: number) {
-  if (!value || value === 0) return '0đ';
-  return `${Number(value).toLocaleString('vi-VN')}đ`;
-}
-
-function featuresFor(code: string) {
-  const c = code.toUpperCase();
-  if (c === 'VIP') {
-    return [
-      'Tất cả tính năng của Gói Cơ Bản',
-      'Trợ lý AI thông minh (đọc đơn, phân tích)',
-      'Quản lý Sổ kế toán tự động',
-      'Không giới hạn số lượng khách hàng',
-    ];
-  }
-  if (c === 'BASIC') {
-    return [
-      'Tất cả tính năng của Gói Miễn Phí',
-      'Quản lý kho hàng & nhân viên',
-      'Quản lý công nợ & tạo báo cáo',
-      'Quản lý thuế',
-      'Quản lý nhiều khách hàng hơn',
-    ];
-  }
-  // FREE
-  return [
-    'Quản lý sản phẩm & danh mục',
-    'Quản lý đơn hàng',
-    'Quản lý khách hàng',
-  ];
 }

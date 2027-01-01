@@ -100,5 +100,61 @@ class StatutoryAccountingServiceTest {
         assertThat(result.s2Inventory().getFirst().closingValue()).isEqualByComparingTo("693333.00");
         assertThat(result.s2Inventory().getFirst().costComplete()).isTrue();
         assertThat(result.reviewStatus()).isEqualTo("DRAFT");
+        verify(taxTypes, never()).save(any());
+        verify(obligations, never()).save(any());
+    }
+
+    @Test
+    void getBooksReadsExistingPaymentsWithoutWritingToDatabase() {
+        BusinessContextService context = mock(BusinessContextService.class);
+        RevenueLedgerRepository revenue = mock(RevenueLedgerRepository.class);
+        SalesOrderItemRepository orderItems = mock(SalesOrderItemRepository.class);
+        TaxActivityGroupRepository taxGroups = mock(TaxActivityGroupRepository.class);
+        InventoryTransactionRepository inventory = mock(InventoryTransactionRepository.class);
+        ProductRepository products = mock(ProductRepository.class);
+        UnitRepository units = mock(UnitRepository.class);
+        AccountingReportReviewRepository reviews = mock(AccountingReportReviewRepository.class);
+        UserRepository users = mock(UserRepository.class);
+        TaxTypeRepository taxTypes = mock(TaxTypeRepository.class);
+        TaxObligationRepository obligations = mock(TaxObligationRepository.class);
+        TaxPaymentRepository taxPayments = mock(TaxPaymentRepository.class);
+        AuditLogService audit = mock(AuditLogService.class);
+        StatutoryAccountingService service = new StatutoryAccountingService(context, revenue,
+                orderItems, taxGroups, inventory, products, units, reviews, users,
+                taxTypes, obligations, taxPayments, audit);
+
+        LocalDate from = LocalDate.of(2026, 9, 1);
+        LocalDate to = LocalDate.of(2026, 9, 30);
+        when(context.requireBusinessId("owner")).thenReturn(5L);
+        when(revenue.findAllByBusinessIdAndStatusAndConfirmedAtBetweenOrderByConfirmedAtAscIdAsc(
+                eq(5L), eq("ACTIVE"), any(), any())).thenReturn(List.of(
+                RevenueLedgerEntry.builder().id(1L).salesOrderItemId(10L)
+                        .lineTotal(new BigDecimal("100000")).build()));
+        when(orderItems.findAllById(any())).thenReturn(List.of(
+                SalesOrderItem.builder().id(10L).taxActivityGroupId(1L)
+                        .vatCalculationRate(new BigDecimal("1.0"))
+                        .pitCalculationRate(new BigDecimal("0.5")).build()));
+        when(taxGroups.findAllById(any())).thenReturn(List.of(
+                TaxActivityGroup.builder().id(1L).activityCode("DISTRIBUTION_GOODS")
+                        .activityName("Phân phối hàng hóa").build()));
+        when(inventory.findAllByBusinessIdAndCreatedAtLessThanEqualOrderByCreatedAtAscIdAsc(eq(5L), any()))
+                .thenReturn(List.of());
+        when(products.findAllById(any())).thenReturn(List.of());
+        when(units.findAllById(any())).thenReturn(List.of());
+        when(reviews.findFirstByBusinessIdAndPeriodFromAndPeriodToAndDataSignatureOrderByReviewedAtDescIdDesc(
+                eq(5L), eq(from), eq(to), any())).thenReturn(Optional.empty());
+        when(obligations.findByBusinessIdAndObligationCode(5L, "VAT-2026-09-01-2026-09-30"))
+                .thenReturn(Optional.of(TaxObligation.builder().id(200L).build()));
+        when(obligations.findByBusinessIdAndObligationCode(5L, "PIT-2026-09-01-2026-09-30"))
+                .thenReturn(Optional.empty());
+        when(taxPayments.sumPaidByObligationId(200L)).thenReturn(new BigDecimal("400.00"));
+
+        StatutoryAccountingBooksResponse result = service.getBooks("owner", from, to);
+
+        assertThat(result.s4TotalPayable()).isEqualByComparingTo("1500.00");
+        assertThat(result.s4TotalPaid()).isEqualByComparingTo("400.00");
+        assertThat(result.s4TotalRemaining()).isEqualByComparingTo("1100.00");
+        verify(taxTypes, never()).save(any());
+        verify(obligations, never()).save(any());
     }
 }
