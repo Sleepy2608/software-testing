@@ -238,4 +238,5 @@ postman/globals/
 # SonarQube local scanner cache & generated Python coverage XML
 .scannerwork/
 Code/AI/coverage.xml
+Code/AI/.coverage
 

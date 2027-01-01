@@ -40,6 +40,10 @@ cd Code\AI
 .\venv\Scripts\python.exe -m coverage run --source=src,main -m unittest discover -s tests -p "test_*.py"
 .\venv\Scripts\python.exe -m coverage xml -o coverage.xml
 cd ..\..
+
+cd Code\Client\src\frontend
+npm run test:coverage:lcov
+cd ..\..\..
 ```
 
 Sau đó quét toàn bộ dự án bằng Docker (không cần cài `sonar-scanner` thủ công):

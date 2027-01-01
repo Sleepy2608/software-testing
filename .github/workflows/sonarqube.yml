@@ -80,6 +80,21 @@ jobs:
           coverage run --source=src,main -m unittest discover -s tests -p "test_*.py"
           coverage xml -o coverage.xml
 
+      - name: Set up Node.js 22
+        if: steps.sonar_cfg.outputs.enabled == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: Code/Client/src/frontend/package-lock.json
+
+      - name: Generate Frontend LCOV coverage
+        if: steps.sonar_cfg.outputs.enabled == 'true'
+        working-directory: Code/Client/src/frontend
+        run: |
+          npm ci
+          npm run test:coverage:lcov
+
       - name: Run SonarQube Scan
         if: steps.sonar_cfg.outputs.enabled == 'true'
         uses: SonarSource/sonarqube-scan-action@v9
