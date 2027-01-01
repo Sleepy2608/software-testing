@@ -69,13 +69,13 @@ jobs:
         with:
           python-version: '3.12'
           cache: 'pip'
-          cache-dependency-path: Code/AI/requirements.txt
+          cache-dependency-path: Code/AI/requirements-sonar.lock
 
       - name: Generate AI coverage XML
         if: steps.sonar_cfg.outputs.enabled == 'true'
         working-directory: Code/AI
         run: |
-          pip install --only-binary :all: -r requirements.txt coverage==7.18.1
+          pip install --require-hashes --only-binary :all: -r requirements-sonar.lock
           coverage run --source=src,main -m unittest discover -s tests -p "test_*.py"
           coverage xml -o coverage.xml
 
