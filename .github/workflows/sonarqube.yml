@@ -75,8 +75,7 @@ jobs:
         if: steps.sonar_cfg.outputs.enabled == 'true'
         working-directory: Code/AI
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt coverage
+          pip install --only-binary :all: -r requirements.txt coverage==7.18.1
           coverage run --source=src,main -m unittest discover -s tests -p "test_*.py"
           coverage xml -o coverage.xml
 
@@ -92,12 +91,12 @@ jobs:
         if: steps.sonar_cfg.outputs.enabled == 'true'
         working-directory: Code/Client/src/frontend
         run: |
-          npm ci
+          npm ci --ignore-scripts
           npm run test:coverage:lcov
 
       - name: Run SonarQube Scan
         if: steps.sonar_cfg.outputs.enabled == 'true'
-        uses: SonarSource/sonarqube-scan-action@v9
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
