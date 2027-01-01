@@ -1,102 +1,85 @@
-# Hướng dẫn cài đặt và sử dụng Postman (Full API Collection)
+# Hướng dẫn cài đặt và sử dụng Postman (Bộ hợp nhất 246 Requests / 39 Thư mục)
 
-Tài liệu phục vụ thiết lập và kiểm thử API cho toàn bộ monorepo HBDT Software Testing (**51 Spring Boot Controllers + Actuator/OpenAPI + FastAPI AI Service + RBAC Smoke Tests**).
+Tài liệu phục vụ thiết lập (`STH-12`) và chạy kiểm thử API (`STH-13`) cho toàn bộ dự án HBDT Software Testing.
 
 ## 1. Các file đã cấu hình sẵn
 
 | File | Mục đích |
 |---|---|
-| [`docs/api/hbdt-api.postman_collection.json`](../../docs/api/hbdt-api.postman_collection.json) | Collection Postman v2.1 gồm **12 thư mục / 247 request** (đã có script tự lưu JWT token và smoke test RBAC) |
-| [`docs/api/hbdt-local.postman_environment.json`](../../docs/api/hbdt-local.postman_environment.json) | Environment chạy **Local** (`http://localhost:8080`, AI `http://localhost:8000`) |
-| [`docs/api/hbdt-prod.postman_environment.json`](../../docs/api/hbdt-prod.postman_environment.json) | Environment chạy **Production** (`https://hbdt-backend.onrender.com`, Frontend `https://hbdt-software-testing.vercel.app`) |
+| [`docs/api/hbdt-api.postman_collection.json`](../../docs/api/hbdt-api.postman_collection.json) | Bộ Postman v2.1 hợp nhất gồm **39 thư mục / 246 request**: toàn bộ **231 API theo 33 màn hình giao diện (SCREEN)** + `Common APIs` + `SePay Integration` + `Backend Only APIs` (có body mẫu DTO, query params, link mã nguồn), bổ sung thêm `00. Health & OpenAPI`, `01. Quick Login & RBAC Smoke Tests` (`401`/`403`) và `AI Service (FastAPI Direct)` |
+| [`docs/api/hbdt-local.postman_environment.json`](../../docs/api/hbdt-local.postman_environment.json) | Environment chạy **Local** (`http://localhost:8080`, AI `http://localhost:8000`, đủ 83 biến) |
+| [`docs/api/hbdt-prod.postman_environment.json`](../../docs/api/hbdt-prod.postman_environment.json) | Environment chạy **Production** (`https://hbdt-backend.onrender.com`, Frontend `https://hbdt-software-testing.vercel.app`, đủ 83 biến) |
 
-> **Quy tắc bảo mật:** Không nhập và commit mật khẩu, JWT token, `sepayApiKey`, hoặc `aiServiceSecret` thật vào các file JSON trong repo. Khi dùng trong Postman, điền giá trị vào cột **Current Value** (chỉ lưu local trên máy).
+> **Quy tắc bảo mật:** Toàn bộ mật khẩu, token JWT, `sepayAuthorization`, `aiServiceSecret`, `otp` được để trống trong repo. Khi dùng trong Postman, điền vào cột **Current Value** (chỉ lưu trên máy cá nhân, không commit lên Git).
 
-## 2. Cấu trúc 12 thư mục trong Collection
+## 2. Cấu trúc 39 thư mục trong Collection
 
-| Thư mục | Số request | Nội dung chính |
-|---|---:|---|
-| `00. Observability, Health & OpenAPI` | 7 | `/actuator/health`, `/v3/api-docs`, Swagger UI, `/api/public/*`, `/api/reference/*` |
-| `01. Authentication & Onboarding` | 11 | 3 request `[Quick Login]` theo role + toàn bộ `/api/auth/*` và consent |
-| `02. RBAC & Security Smoke Tests` | 5 | Test `401` (không token), `403` (Owner/Employee gọi endpoint Admin), SePay webhook thiếu key |
-| `03. Products, Categories, Units & Pricing` | 29 | Sản phẩm, danh mục, đơn vị tính, bảng giá, import sản phẩm |
-| `04. Inventory, Stock Imports & Low Stock` | 16 | Tồn kho hiện tại, nhập kho, điều chỉnh kho, cảnh báo sắp hết, sổ kho |
-| `05. Customers, Debts & Sales Orders (POS)` | 20 | Khách hàng, công nợ, đơn bán hàng POS, sổ bán hàng |
-| `06. Accounting (Circular 88) & Revenue Ledger` | 8 | Sổ kế toán TT88 (S1/S2/S4), mẫu biểu, sổ doanh thu & biểu đồ |
-| `07. Owner, Employees, Templates & Reports` | 49 | Hồ sơ hộ kinh doanh, nhân viên, coupon owner, mẫu báo cáo, duyệt báo cáo |
-| `08. Subscriptions, Coupons, Payments & SePay` | 40 | Gói dịch vụ, vòng đời subscription, coupon nền tảng, hóa đơn, thanh toán, SePay webhook |
-| `09. Admin, Manager, Analytics, Feedback & Notifications` | 44 | Quản trị user/feature/plan/announcement, manager, analytics, feedback, thông báo |
-| `10. AI Service (Spring Proxy & FastAPI Direct)` | 9 | 5 endpoint qua Spring Boot (`/api/ai/*`) + 4 endpoint gọi thẳng FastAPI (`{{aiBaseUrl}}`) |
-| `11. Seed Data (Dev / Test Only)` | 9 | Endpoint seed dữ liệu (chỉ dùng khi test local/dev) |
+| Nhóm thư mục | Số thư mục | Số request | Công dụng |
+|---|---:|---:|---|
+| `00. Health & OpenAPI` | 1 | 3 | `/actuator/health`, `/v3/api-docs`, Swagger UI |
+| `01. Quick Login & RBAC Smoke Tests` | 1 | 8 | Đăng nhập nhanh 3 vai trò (Owner/Admin/Employee) + 5 smoke test `401`/`403` |
+| **33 thư mục SCREEN** (`Login SCREEN` ... `SeedData SCREEN`) | 33 | 183 | Đối chiếu 1-1 với từng màn hình và thao tác trên giao diện Frontend |
+| `Common APIs` | 1 | 8 | Refresh token, cảnh báo tồn kho, thông báo SSE, quyền theo gói |
+| `SePay Integration` | 1 | 3 | Health, webhook, IPN thanh toán SePay |
+| `Backend Only APIs` | 1 | 37 | Các endpoint Backend đã triển khai nhưng Frontend chưa gọi trực tiếp |
+| `AI Service (FastAPI Direct)` | 1 | 4 | Gọi trực tiếp AI Service local (`http://localhost:8000`) |
+| **Tổng cộng** | **39** | **246** | |
 
-## 3. Cách import vào Postman (làm 1 lần)
+## 3. Cách import và cấu hình (làm 1 lần)
 
-1. Mở ứng dụng **Postman** (Desktop hoặc Web).
-2. Bấm **Import** (góc trên bên trái) -> kéo thả cả 3 file JSON ở mục 1 vào.
-3. Ở góc trên bên phải (ô chọn Environment), chọn:
-   - **HBDT Local Development** khi chạy backend trên máy (`.\run-backend.bat`).
-   - **HBDT Production (Render + Vercel)** khi test trực tiếp bản đã deploy.
-4. Vào icon con mắt (Environment quick look) -> **Edit** -> điền vào cột **Current Value**:
-   - `ownerUsername` / `ownerPassword`
-   - `adminUsername` / `adminPassword`
-   - `employeeUsername` / `employeePassword`
-   - `sepayApiKey` (nếu test webhook SePay)
-   - `aiServiceSecret` (nếu gọi trực tiếp AI Service local port `8000`)
+1. Mở **Postman** -> bấm **Import** -> kéo thả cả 3 file JSON trong `docs/api/`.
+2. Ở góc trên bên phải, chọn Environment:
+   - **HBDT Local Development** khi chạy trên máy (`.\run-backend.bat`).
+   - **HBDT Production (Render + Vercel)** khi test hệ thống đã deploy.
+3. Mở icon con mắt (**Environment quick look**) -> **Edit** -> điền vào cột **Current Value**:
+   - `username` / `password` (cho request `Login` ở `Login SCREEN`), và/hoặc
+   - `ownerUsername`/`ownerPassword`, `adminUsername`/`adminPassword`, `employeeUsername`/`employeePassword` (cho 3 request `[Quick Login]` ở thư mục `01`).
+   - `sepayAuthorization` (nếu test webhook SePay, ví dụ `Apikey <secret>`).
+   - `aiServiceSecret` (nếu gọi trực tiếp AI Service local port `8000`).
 
-## 4. Quy trình test chuẩn theo từng bước
+## 4. Quy trình chạy kiểm thử chuẩn
+
+> **Lưu ý quan trọng:** Không bấm **Run Collection** cho toàn bộ 39 thư mục cùng lúc vì collection có chứa thao tác xóa, điều chỉnh tồn kho và khôi phục dữ liệu ở `SeedData SCREEN`. Chỉ chạy từng request hoặc từng thư mục an toàn.
 
 ### Bước 1: Kiểm tra server đang sống
-- Mở `00. Observability, Health & OpenAPI` -> chạy **`GET Actuator Health`**.
-- Kết quả đạt khi trả về `200 OK` và `{"status": "UP"}` *(trên Render Free, lần đầu có thể mất 2 đến 4 phút để thức dậy)*.
+- Chạy `00. Health & OpenAPI` -> **`GET Actuator Health`**.
+- Đạt yêu cầu khi trả `200 OK` và `{"status": "UP"}` *(trên Render Free có thể chờ 2 đến 4 phút nếu server đang ngủ)*.
 
 ### Bước 2: Đăng nhập lấy token tự động
-Mở `01. Authentication & Onboarding`, chạy 1 hoặc cả 3 request:
-- **`[Quick Login] Owner -> saves ownerToken & accessToken`**
-- **`[Quick Login] Admin -> saves adminToken & accessToken`**
-- **`[Quick Login] Employee -> saves employeeToken & accessToken`**
+- Mở `01. Quick Login & RBAC Smoke Tests`, chạy `[Quick Login]` cho Owner, Admin, Employee (hoặc chạy `Login` trong `Login SCREEN`).
+- Script test tự động lưu `token`, `accessToken`, `refreshToken`, `ownerToken`, `adminToken`, `employeeToken`, `businessId`, `userId` vào Environment.
 
-Script kiểm thử trong từng request sẽ tự động lưu:
-- `accessToken` và `token` (token dùng chung cho toàn bộ các request `Inherit auth from parent`)
-- `ownerToken`, `adminToken`, `employeeToken` (token riêng để chạy test phân quyền RBAC)
-- `refreshToken`, `userId`, `businessId`
+### Bước 3: Chạy smoke test phân quyền RBAC (`401`/`403`)
+- Bấm dấu `...` trên thư mục `01. Quick Login & RBAC Smoke Tests` -> chọn chạy 5 request `[401]` / `[403]`.
+- Toàn bộ assertion phải **PASS**.
 
-### Bước 3: Chạy kiểm thử phân quyền RBAC (`401`/`403`)
-- Sau khi chạy `[Quick Login]` cho Owner và Employee, bấm dấu `...` trên thư mục **`02. RBAC & Security Smoke Tests`** -> **Run folder**.
-- Toàn bộ 5/5 assertion phải **PASS** (`401` khi thiếu token/key, `403` khi sai role).
+### Bước 4: Kiểm thử từng màn hình nghiệp vụ
+- Mở đúng thư mục `SCREEN` tương ứng với màn hình đang test trên web (ví dụ `Products SCREEN`, `CreateOrder SCREEN`, `Revenue SCREEN`).
+- Điền ID dữ liệu thật vào biến Environment (`productId`, `orderId`, `customerId`...) và gửi từng request.
 
-### Bước 4: Test các nhóm nghiệp vụ chính
-- Chạy lần lượt các thư mục `03` đến `10`.
-- Các request có tham số đường dẫn dạng `{{id}}`, `{{productId}}` hoặc body mẫu `{}`: mở tab **Body** / biến Environment để điền dữ liệu thật trước khi bấm **Send**.
-- Muốn xem cấu trúc JSON chuẩn của từng DTO mới nhất: chạy **`GET OpenAPI Docs JSON`** (`/v3/api-docs`).
-
-## 5. Chạy tự động bằng Newman (tùy chọn từ terminal)
-
-Nếu đã cài `newman` (`npm install -g newman`):
+## 5. Chạy smoke test tự động qua Newman (tùy chọn)
 
 ```powershell
-# Chạy smoke test Health + Auth + RBAC trên Local
+# Kiểm tra Health & OpenAPI trên Local
 newman run docs/api/hbdt-api.postman_collection.json `
   -e docs/api/hbdt-local.postman_environment.json `
-  --folder "00. Observability, Health & OpenAPI"
+  --folder "00. Health & OpenAPI"
 
-# Chạy trên Production (Render)
+# Kiểm tra Health & OpenAPI trên Production (Render)
 newman run docs/api/hbdt-api.postman_collection.json `
   -e docs/api/hbdt-prod.postman_environment.json `
-  --folder "00. Observability, Health & OpenAPI"
+  --folder "00. Health & OpenAPI"
 ```
 
 ## 6. Checklist chạy thử (`STH-13`)
 
-| Nhóm API | Kịch bản chính | Kết quả | Ghi chú / Bug |
+| Nhóm kiểm thử | Kịch bản chính | Kết quả | Ghi chú / Bug |
 |---|---|---|---|
-| `00` Health / OpenAPI | `GET /actuator/health`, `GET /v3/api-docs` | Chưa chạy | |
-| `01` Auth | Quick Login Owner/Admin/Employee, refresh token | Chưa chạy | |
-| `02` RBAC & Security | 5 smoke test `401`/`403` | Chưa chạy | |
-| `03` Products & Pricing | Danh sách, tạo, sửa, tìm kiếm, bảng giá | Chưa chạy | |
-| `04` Inventory | Nhập kho, tồn hiện tại, điều chỉnh tồn | Chưa chạy | |
-| `05` Customers, Debts & POS | Tạo khách, ghi nợ, thanh toán, tạo đơn POS | Chưa chạy | |
-| `06` Accounting TT88 | Xem sổ S1, S2, S4, biểu đồ doanh thu | Chưa chạy | |
-| `07` Owner & Employees | Quản lý nhân viên, mẫu biểu, báo cáo | Chưa chạy | |
-| `08` Subscriptions & SePay | Gói dịch vụ, webhook health, thanh toán | Chưa chạy | |
-| `09` Admin & Manager | Quản lý user, feature flag, analytics, feedback | Chưa chạy | |
-| `10` AI Service | `POST /api/ai/parse-order`, FastAPI `/health` | Chưa chạy | |
+| `00` Health & OpenAPI | `GET /actuator/health`, `GET /v3/api-docs` | Chưa chạy | |
+| `01` Quick Login & RBAC | Login 3 role + 5 smoke test `401`/`403` | Chưa chạy | |
+| `Login` / `Register` / `Home` SCREEN | Đăng nhập, đăng ký, OTP, bảng giá public | Chưa chạy | |
+| `Products` / `Inventory` / `StockImport` SCREEN | CRUD sản phẩm, bảng giá, nhập kho, điều chỉnh tồn | Chưa chạy | |
+| `CreateOrder` / `OrderHistory` / `Customers` SCREEN | Tạo đơn POS, công nợ, thanh toán, hủy đơn | Chưa chạy | |
+| `Revenue` / `FinancialReports` SCREEN | Sổ S1/S2/S4, biểu đồ, duyệt báo cáo | Chưa chạy | |
+| `Owner` / `Employees` / `Admin` / `Manager` SCREEN | Hồ sơ, nhân viên, tính năng, coupon, hỗ trợ | Chưa chạy | |
+| `SePay Integration` & `AI Service` | Webhook health, parse-order, FastAPI `/health` | Chưa chạy | |
